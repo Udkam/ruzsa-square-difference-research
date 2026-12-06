@@ -1,0 +1,35 @@
+# Lean 4 / Lake build & Mathlib cache
+/.lake/
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]
+
+# Native compiled binaries & regenerated binary graphs
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+/work/*.bin
+
+# LaTeX auxiliary build artifacts
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex*
+*.toc
+
+# Author private contact metadata & journal submission correspondence
+**/author.tex
+**/latex-source-with-author.zip
+**/cover-letter.md
+**/submission-notes.md
+/paper/submission/square-difference-free-sets/manuscript.pdf
+/paper/submission/square-difference-free-sets/latex-source.zip
+/paper/submission/square-difference-free-sets/ejc-abstract.html
+/work/pmd-submission/

@@ -1,0 +1,616 @@
+{
+  "domains": {
+    "hall_max_n": 12,
+    "hall_roots": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "menger_max_n": 8,
+    "menger_roots": [
+      1,
+      2
+    ],
+    "scc_max_n": 55,
+    "scc_roots": [
+      1,
+      2,
+      3
+    ],
+    "scc_scale_predicate": "D(N)=D(N+2q^2)"
+  },
+  "hall": {
+    "legal_triples": 11834,
+    "positive_full_bounds": 1084,
+    "positive_outside_bounds": 127,
+    "tight_positive_full": 65,
+    "tight_positive_outside": 41,
+    "modular_4": 4197,
+    "modular_5": 1618,
+    "hall_subset_instances": 379072,
+    "first_failure_after_collapsing_left_labels_in_this_range": null
+  },
+  "menger": {
+    "cases": 5014,
+    "positive_deletion": 1503,
+    "overlapping_terminals": 1269
+  },
+  "scc": [
+    {
+      "q": 1,
+      "plateaus": [
+        {
+          "n": 3,
+          "M": 2,
+          "extremizers": 1,
+          "min_largest_scc": 1,
+          "max_largest_scc": 1,
+          "sum_residues": [
+            0,
+            1
+          ],
+          "largest_cyclic_gap": 1
+        },
+        {
+          "n": 8,
+          "M": 4,
+          "extremizers": 1,
+          "min_largest_scc": 1,
+          "max_largest_scc": 1,
+          "sum_residues": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "largest_cyclic_gap": 1
+        },
+        {
+          "n": 13,
+          "M": 6,
+          "extremizers": 1,
+          "min_largest_scc": 1,
+          "max_largest_scc": 1,
+          "sum_residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "largest_cyclic_gap": 1
+        },
+        {
+          "n": 18,
+          "M": 8,
+          "extremizers": 1,
+          "min_largest_scc": 4,
+          "max_largest_scc": 4,
+          "sum_residues": [
+            0,
+            4
+          ],
+          "largest_cyclic_gap": 4
+        },
+        {
+          "n": 23,
+          "M": 10,
+          "extremizers": 1,
+          "min_largest_scc": 5,
+          "max_largest_scc": 5,
+          "sum_residues": [
+            0,
+            5
+          ],
+          "largest_cyclic_gap": 5
+        },
+        {
+          "n": 24,
+          "M": 10,
+          "extremizers": 3,
+          "min_largest_scc": 5,
+          "max_largest_scc": 5,
+          "sum_residues": [
+            0,
+            5
+          ],
+          "largest_cyclic_gap": 5
+        },
+        {
+          "n": 25,
+          "M": 10,
+          "extremizers": 5,
+          "min_largest_scc": 5,
+          "max_largest_scc": 5,
+          "sum_residues": [
+            0,
+            5
+          ],
+          "largest_cyclic_gap": 5
+        },
+        {
+          "n": 26,
+          "M": 10,
+          "extremizers": 7,
+          "min_largest_scc": 5,
+          "max_largest_scc": 5,
+          "sum_residues": [
+            0,
+            1,
+            5,
+            9
+          ],
+          "largest_cyclic_gap": 4
+        },
+        {
+          "n": 27,
+          "M": 10,
+          "extremizers": 11,
+          "min_largest_scc": 5,
+          "max_largest_scc": 10,
+          "sum_residues": [
+            0,
+            1,
+            5,
+            9
+          ],
+          "largest_cyclic_gap": 4
+        },
+        {
+          "n": 28,
+          "M": 10,
+          "extremizers": 16,
+          "min_largest_scc": 5,
+          "max_largest_scc": 10,
+          "sum_residues": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            9
+          ],
+          "largest_cyclic_gap": 3
+        },
+        {
+          "n": 29,
+          "M": 10,
+          "extremizers": 27,
+          "min_largest_scc": 5,
+          "max_largest_scc": 10,
+          "sum_residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "largest_cyclic_gap": 1
+        },
+        {
+          "n": 30,
+          "M": 10,
+          "extremizers": 47,
+          "min_largest_scc": 5,
+          "max_largest_scc": 10,
+          "sum_residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "largest_cyclic_gap": 1
+        },
+        {
+          "n": 31,
+          "M": 10,
+          "extremizers": 73,
+          "min_largest_scc": 5,
+          "max_largest_scc": 10,
+          "sum_residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "largest_cyclic_gap": 1
+        },
+        {
+          "n": 32,
+          "M": 10,
+          "extremizers": 117,
+          "min_largest_scc": 5,
+          "max_largest_scc": 10,
+          "sum_residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "largest_cyclic_gap": 1
+        },
+        {
+          "n": 35,
+          "M": 11,
+          "extremizers": 42,
+          "min_largest_scc": 11,
+          "max_largest_scc": 11,
+          "sum_residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "largest_cyclic_gap": 1
+        },
+        {
+          "n": 38,
+          "M": 12,
+          "extremizers": 6,
+          "min_largest_scc": 12,
+          "max_largest_scc": 12,
+          "sum_residues": [
+            0,
+            3,
+            6,
+            9
+          ],
+          "largest_cyclic_gap": 3
+        },
+        {
+          "n": 39,
+          "M": 12,
+          "extremizers": 12,
+          "min_largest_scc": 12,
+          "max_largest_scc": 12,
+          "sum_residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "largest_cyclic_gap": 1
+        },
+        {
+          "n": 40,
+          "M": 12,
+          "extremizers": 66,
+          "min_largest_scc": 12,
+          "max_largest_scc": 12,
+          "sum_residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "largest_cyclic_gap": 1
+        },
+        {
+          "n": 43,
+          "M": 13,
+          "extremizers": 12,
+          "min_largest_scc": 13,
+          "max_largest_scc": 13,
+          "sum_residues": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "largest_cyclic_gap": 2
+        },
+        {
+          "n": 44,
+          "M": 13,
+          "extremizers": 24,
+          "min_largest_scc": 13,
+          "max_largest_scc": 13,
+          "sum_residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "largest_cyclic_gap": 1
+        },
+        {
+          "n": 45,
+          "M": 13,
+          "extremizers": 108,
+          "min_largest_scc": 12,
+          "max_largest_scc": 13,
+          "sum_residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "largest_cyclic_gap": 1
+        },
+        {
+          "n": 48,
+          "M": 14,
+          "extremizers": 13,
+          "min_largest_scc": 14,
+          "max_largest_scc": 14,
+          "sum_residues": [
+            1,
+            4,
+            7,
+            10,
+            13
+          ],
+          "largest_cyclic_gap": 3
+        },
+        {
+          "n": 49,
+          "M": 14,
+          "extremizers": 26,
+          "min_largest_scc": 14,
+          "max_largest_scc": 14,
+          "sum_residues": [
+            1,
+            4,
+            7,
+            10,
+            13
+          ],
+          "largest_cyclic_gap": 3
+        },
+        {
+          "n": 50,
+          "M": 14,
+          "extremizers": 39,
+          "min_largest_scc": 14,
+          "max_largest_scc": 14,
+          "sum_residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "largest_cyclic_gap": 1
+        },
+        {
+          "n": 53,
+          "M": 15,
+          "extremizers": 12,
+          "min_largest_scc": 15,
+          "max_largest_scc": 15,
+          "sum_residues": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13
+          ],
+          "largest_cyclic_gap": 4
+        },
+        {
+          "n": 54,
+          "M": 15,
+          "extremizers": 24,
+          "min_largest_scc": 15,
+          "max_largest_scc": 15,
+          "sum_residues": [
+            0,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13
+          ],
+          "largest_cyclic_gap": 2
+        },
+        {
+          "n": 55,
+          "M": 15,
+          "extremizers": 42,
+          "min_largest_scc": 15,
+          "max_largest_scc": 15,
+          "sum_residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "largest_cyclic_gap": 1
+        }
+      ],
+      "minimum_ratio_example": {
+        "ratio": "1/6",
+        "n": 13,
+        "A": [
+          0,
+          2,
+          5,
+          7,
+          10,
+          12
+        ],
+        "component_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "q": 2,
+      "plateaus": [
+        {
+          "n": 23,
+          "M": 10,
+          "extremizers": 1,
+          "min_largest_scc": 5,
+          "max_largest_scc": 5
+        },
+        {
+          "n": 24,
+          "M": 10,
+          "extremizers": 3,
+          "min_largest_scc": 5,
+          "max_largest_scc": 5
+        },
+        {
+          "n": 25,
+          "M": 10,
+          "extremizers": 5,
+          "min_largest_scc": 5,
+          "max_largest_scc": 5
+        },
+        {
+          "n": 26,
+          "M": 10,
+          "extremizers": 7,
+          "min_largest_scc": 5,
+          "max_largest_scc": 5
+        }
+      ],
+      "minimum_ratio_example": {
+        "ratio": "1/2",
+        "n": 26,
+        "A": [
+          0,
+          2,
+          5,
+          7,
+          10,
+          12,
+          15,
+          17,
+          20,
+          22
+        ],
+        "component_sizes": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "q": 3,
+      "plateaus": [],
+      "minimum_ratio_example": null
+    }
+  ],
+  "cycle_example": {
+    "A": [
+      0,
+      5,
+      15
+    ],
+    "q": 1,
+    "scc_sizes": [
+      3
+    ]
+  }
+}

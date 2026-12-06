@@ -1,0 +1,618 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Infinite square-difference-free sets near the finite extremum},
+  pdfsubject={Extremal combinatorics and square differences},
+  pdfkeywords={square differences, extremal sets, ordered congruences, pattern recurrence}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\I}[1]{I_{#1}}
+\newcommand{\PosSq}{\{1,4,9,\ldots\}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+
+\title[Infinite square-difference-free sets]{Infinite square-difference-free sets near the finite extremum}
+\IfFileExists{author.tex}{\input{author.tex}}{}
+\subjclass[2020]{11B75, 05D05, 37B10}
+\keywords{square differences, extremal sets, ordered congruences, pattern recurrence}
+\date{}
+\raggedbottom
+
+\begin{document}
+\begin{abstract}
+Let \(D(N)\) be the maximum size of a subset of \(\{0,\ldots,N-1\}\)
+with no positive square difference. We construct one infinite
+square-difference-free set \(A\) such that, for all sufficiently large \(N\),
+\[
+  |A\cap[0,N)|\gg D(N)(\log N)^{-\tau},
+  \qquad \tau=\frac{\log 4}{\log(1+\sqrt5)}.
+\]
+An admissible word of length \(\ell\) is a square-difference-free
+subset \(S\subseteq\{0,\ldots,\ell-1\}\) containing \(0\).
+A window \([t,t+\ell)\) is exact for \(S\) in a set \(A\) if
+\(A\cap[t,t+\ell)=t+S\). For every positive function \(g(N)\to\infty\),
+a single infinite square-difference-free set realizes every fixed
+admissible word in \(\gg D(N)/((\log N)^\tau g(N))\) pairwise disjoint
+exact windows in every sufficiently large prefix. In a tree of ordered
+residue classes, suppose each letter modulus is a prime-power square
+and every later-minus-earlier residue difference at each node is a
+nonsquare modulo the greatest common divisor of the two moduli.
+The period of a word is the product of its moduli. For \(J\) words, none
+a prefix of another, the least possible value of their maximum period
+has order \(J^\tau\).
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write \(\I{N}=[0,N)\cap\Z\), with \(\I{0}=\emptyset\). A set
+is \emph{square-difference-free} if the positive difference of any two
+of its distinct elements is outside \(\PosSq\). Let \(D(N)\) be
+the largest size of such a subset of \(\I{N}\). In the final section
+of \cite{RuzsaSquares}, Ruzsa asked whether \(\log D(N)/\log N\)
+converges. He also asked whether some fixed infinite
+square-difference-free set has at least a constant fraction of \(D(N)\)
+points in every prefix. Both questions concern the finite extremum
+\(D(N)\) itself. For comparison, the finite-to-infinite relation for
+ordinary asymptotic density is treated in \cite{RuzsaIntersectivity}
+and \cite[Theorem~2.1]{DeanEtAl}. The Furstenberg--S\'ark\"ozy
+theorem gives zero density in the square case
+\cite[Theorem~1]{LeSurvey}.
+
+Put \(\rho=1+\sqrt5\) and \(\tau=\log 4/\log\rho
+=1.180468966\ldots\). Our first result gives a polylogarithmic
+version of Ruzsa's second question.
+
+\begin{theorem}\label{thm:prefix}
+There exist an infinite square-difference-free set \(A\subseteq
+\Z_{\ge0}\) and a constant \(c>0\) such that
+\[
+       c\,\frac{D(N)}{(1+\log N)^\tau}
+       \le |A\cap\I{N}|\le D(N)
+       \qquad(N\ge1).
+\]
+In particular, replacing \(D(N)\) by \(|A\cap\I{N}|\) preserves both
+the lower and upper logarithmic growth exponents.
+\end{theorem}
+
+For \(\ell\ge1\), an \emph{anchored word} is a subset \(S\subseteq
+\I{\ell}\) containing \(0\). It is admissible if it is
+square-difference-free. An exact occurrence of \((\ell,S)\) in \(A\)
+is a window \([t,t+\ell)\) with
+\(A\cap[t,t+\ell)=t+S\).
+Qualitative repetition of admissible words fits into the theory of
+spacing shifts. The positive nonsquares contain arbitrarily long
+intervals, so the thickness criterion of
+\cite[Theorem~2.2 and Remark~2.1]{BanksEtAl} applies. We obtain
+a quantitative assertion for every sufficiently large prefix.
+
+\begin{theorem}\label{thm:patterns}
+Let \(g:\N\to(0,\infty)\) satisfy \(g(N)\to\infty\).
+There exist an infinite square-difference-free set \(A_g\subseteq
+\Z_{\ge0}\) and a constant \(c>0\) such that for every admissible
+anchored word \((\ell,S)\), and for all \(N\) sufficiently large
+depending on the word, \(A_g\) has at least
+\[
+              c\,\frac{D(N)}{(\log N)^\tau g(N)}
+\]
+pairwise disjoint exact occurrences of that word, all wholly in
+\([0,N)\). The set \(A_g\) and the constant \(c\) are common to all
+words. In particular the same lower bound holds for disjoint
+translates of any fixed nonempty finite square-difference-free set.
+\end{theorem}
+
+The difference between the count in Theorem~\ref{thm:prefix} and the
+finite extremum is \(O(\log\log N)\) on the logarithmic scale.
+For \(g(N)=\log\log(N+3)\), Theorem~\ref{thm:patterns} gives the
+same logarithmic comparison between \(D(N)\) and the maximum
+number of disjoint exact occurrences of any fixed admissible word.
+Indeed the union of those occurrences has \(|S|\) points per
+window, so their number is at most \(D(N)/|S|\). These comparisons
+preserve both growth exponents even if they differ.
+
+The arithmetic input is an ordered list of six residue classes with
+periods \(4\) and \(16\). The order excludes positive square differences
+between a later block and an earlier one. Earlier constructions using
+ordered square residues include Krachun's ranked Paley blocks
+\cite[Section~2]{Krachun} and Naslund's interval alphabets
+\cite[Sections~3 and~5]{Naslund}. Section~\ref{sec:optimal} establishes
+a sharp weight bound for ordered lists whose letters may have different
+depths. It gives a matching period bound within the prime-power prefix
+model. The existence of a fixed set with a constant proportion of \(D(N)\)
+in every prefix and the convergence of \(\log D(N)/\log N\) remain open.
+
+\section{Ordered residue classes}\label{sec:digits}
+
+A letter \((a,q)\) represents \(a\bmod q\), where \(q\) is a square.
+An ordered list of letters is admissible if for each earlier letter
+\((a_i,q_i)\) and later letter \((a_j,q_j)\),
+\(a_j-a_i\) is a nonsquare modulo \(\gcd(q_i,q_j)\).
+Zero counts as a square in a residue ring.
+
+\begin{lemma}\label{lem:words}
+For every integer \(J\ge1\) there exist a square \(Q\le4(2J)^\tau\)
+and an ordered list of \(J\) residue classes modulo \(Q\) such that
+whenever \(y>x\) and the class of \(y\) comes later than the class
+of \(x\), the difference \(y-x\) is a nonsquare.
+\end{lemma}
+
+\begin{proof}
+Use the following ordered alphabet.
+\[
+       (0,16),\quad (8,16),\quad (3,4),\quad
+       (2,4),\quad (5,16),\quad (13,16).
+       \tag{2.1}\label{eq:alphabet}
+\]
+For a pair of period-\(16\) letters the later residue minus the
+earlier one is \(5\), \(8\), or \(13\bmod16\). If either letter
+has period \(4\), the difference is \(2\) or \(3\bmod4\).
+The square residues are \(0,1,4,9\bmod16\) and \(0,1\bmod4\),
+respectively, so the list is admissible.
+
+The empty word represents \(0\bmod1\). Appending the letter
+\((a,q)\) to a word representing \(c\bmod P\) refines its class
+to \(c+Pa\bmod Pq\). Consider two words that first differ at letters
+\((a_i,q_i)\) and \((a_j,q_j)\) with \(i<j\), and write \(c\bmod P\)
+for their common prefix. Each later refinement preserves the class
+at that first differing letter. Hence integers \(x,y\) in the two
+final classes satisfy
+\[
+  \frac{y-x}{P}\equiv a_j-a_i\pmod{\gcd(q_i,q_j)}.
+\]
+The right-hand side is a nonsquare, so the final classes are
+disjoint. If \(y-x=r^2>0\), then \(P\mid r^2\) and the square root
+of \(P\) divides \(r\). The quotient on the left would then be a
+square, contradicting the congruence.
+
+Count words by giving periods \(4\) and \(16\) lengths one and
+two, respectively. Splitting by the first letter gives
+\[
+     W_0=1,\qquad W_1=2,\qquad W_d=2W_{d-1}+4W_{d-2}\quad(d\ge2).
+\]
+The initial values and \(\rho^2=2\rho+4\) give \(W_d\ge\rho^d/2\)
+by induction. For \(d=\ceil{\log(2J)/\log\rho}\), at least \(J\)
+words are available. Choose \(J\) and place them in lexicographic
+order. No selected word is a prefix of another, since every
+letter contributes positive length and all selected words have
+length \(d\). Their common period is \(4^d\le4(2J)^\tau\).
+\end{proof}
+
+\section{One set for every prefix}\label{sec:prefix}
+
+\paragraph{Separating the blocks.}
+The block at index \(m\) is \([X,2X)\) with \(X=2^m\).
+Group the indices \(2^k\le m<2^{k+1}\) into stage \(k\).
+For this stage, take \(2^k\) classes \(c_m\bmod Q\) from
+Lemma~\ref{lem:words} and assign them in increasing order of \(m\).
+With \(e_k=3(k\bmod3)\), restrict each block to
+\[
+           e_k+9c_m\bmod H,\qquad H=9Q\ll m^\tau .
+\]
+The period bound follows from \(2^k\le m\). All constants
+implicit in \(\ll\) are absolute unless otherwise indicated.
+For two points from distinct blocks of the same stage, their
+positive difference divided by \(9\) is a positive difference
+between the corresponding ordered classes. By Lemma~\ref{lem:words}
+that quotient is a nonsquare. Stage residues distinct modulo \(9\)
+give differences \(3\) or \(6\bmod9\), which are also nonsquares.
+
+\paragraph{Retaining an extremal seed.}
+Process blocks in increasing order, beginning at a sufficiently
+large stage. At a block of stage \(k\), let \(E\) be the set of
+already retained points in stages at most \(k-3\). These are the only
+older points that still need checking. The last possible index
+in \(E\) is \(2^{k-2}-1\), so
+\[
+ E\subset[0,2^{2^{k-2}})\subset[0,X^{1/4}),\qquad
+ |E|\ll X^{1/4}.
+\]
+Let \(Y=\floor{X/(4H)}\), choose an extremizer \(B\subset\I{Y}\),
+and let \(z\) be the first integer at least \(X\) in the assigned
+class. For \(u\in\I{Y}\) consider \(z+H(u+B)\).
+Since \(z<X+H\) and \(H(u+b)<2HY\le X/2\), all candidates are
+in the block for large \(m\), when \(H=o(X)\).
+They are square-difference-free among themselves, since \(H\)
+is a square and \(B\) is square-difference-free.
+
+Fix \(b\in B\) and \(y\in E\). If \(z+H(u+b)-y=r^2\), then
+\(1\le r\le\sqrt{2X}\). For each such \(r\) the equation
+determines at most one \(u\). Averaging over \(u\in\I{Y}\) and
+summing over \(b,y\) therefore bounds the expected number of
+candidate points that must be deleted by
+\[
+               D(Y)\frac{|E|\sqrt{2X}}{Y}
+                   \ll D(Y)H X^{-1/4}.
+\]
+Here the floor in \(Y\) gives \(Y\ge X/(8H)\) for large \(m\).
+The factor \(HX^{-1/4}\) tends to zero because \(H\ll m^\tau\).
+Thus a single sufficiently large starting stage ensures that at every
+step some \(u\) loses at most \(D(Y)/2\) points. Keep the other
+points. Every block contributes at least one point, and each
+pair of points in the union is covered by the checks made when the
+later block is placed.
+
+\paragraph{Counting an arbitrary prefix.}
+Given large \(N\), choose \(X=2^m\) with \(2X\le N<4X\).
+The entire block at this index is in \(\I{N}\). Partition \(\I{N}\)
+into at most \(\ceil{N/Y}\le32H+1\) intervals of length at most
+\(Y\). Translation to \(\I{Y}\) shows that each part of an extremal
+set has size at most \(D(Y)\). The union \(A\) thus satisfies
+\[
+       |A\cap\I{N}|\gg D(N)/H\gg D(N)(\log N)^{-\tau}.
+\]
+Translate \(A\) by minus its least element. The translated set
+stays in \(\Z_{\ge0}\), includes zero and has at least the previous
+count in each prefix. Taking a smaller positive constant covers
+the finitely many omitted \(N\). The upper bound is the definition
+of \(D(N)\), which completes the proof of Theorem~\ref{thm:prefix}.
+
+\section{Exact windows for every fixed word}\label{sec:patterns}
+
+\subsection{A growing list of exact windows}
+
+List the admissible anchored words as \((\ell_i,S_i)\), \(i\ge1\).
+Build a nested sequence \(T_j\subset\I{R_j}\) of templates. In
+each \(T_j\) reserve an exact window for each of the first \(j\)
+words. Start with \(T_1=S_1\) and \(R_1=\ell_1\). For the next
+word choose \(K>\max(R_j,\ell_{j+1})\), set \(h=K^2+K\) and take
+\[
+ T_{j+1}=T_j\cup(h+S_{j+1}),\qquad R_{j+1}=h+\ell_{j+1}.
+\]
+The difference of a new point and an old point is at least
+\(h-(R_j-1)>K^2\) and at most \(h+\ell_{j+1}-1<(K+1)^2\).
+The new window is disjoint from \(\I{R_j}\), so this extension
+preserves both the points and the empty positions of all reserved
+windows.
+
+For each \(j\), choose a square \(L_j>R_j\) that prevents square
+differences between distinct offsets of \(T_j\) in any copies
+whose starts agree modulo \(L_j\). Indeed, for each positive
+difference \(d\) in \(T_j-T_j\), some prime \(p\) divides \(d\)
+to an odd power \(2v+1\). Neither sign of \(d\) is a square
+modulo \(p^{2v+2}\). Any square \(L_j>R_j\) divisible by all these
+prime powers has the required property. For a fixed template,
+starts \(L_j b\) with \(b\) in an extremizer of
+\(\I{\floor{N/L_j}}\) give \(\gg_{T_j,R_j}D(N)\) disjoint
+copies in \(\I{N}\). Distinct offsets are protected by \(L_j\).
+For equal offsets the difference is \(L_j(b-b')\), so a
+positive square difference would already occur in the extremizer.
+
+\subsection{Congruences between nearby stages}
+
+Color stage \(k\) by \(k\bmod3\). For each \(c<d\) among the
+three colors and each ordered pair \(s,t\in\Z_{\ge0}\), reserve
+a distinct prime \(p=p_{c,d,s,t}\). Impose the residues
+\(0\bmod p^2\) on starts of color \(c\) and
+\(p+s-t\bmod p^2\) on starts of color \(d\). For starts \(z_c,z_d\)
+satisfying these residues, the corresponding offsets obey
+\[
+        (z_d+t)-(z_c+s)\equiv p\pmod{p^2}.
+\]
+In either sign the difference is a nonsquare modulo \(p^2\).
+
+Choose \(W_j\) to be a square divisible by \(L_j\), by \(W_{j-1}\)
+when \(j>1\), and by every \(p_{c,d,s,t}^2\) with \(s,t\in T_j\).
+For each color, solve the prescribed start congruences modulo the
+product of the distinct prime squares that give conditions for
+that color. The Chinese remainder theorem applies, and this
+product divides \(W_j\). Choose any lift \(a_{c,j}\bmod W_j\) of
+the solution. The factor \(L_j\) imposes no additional start
+congruence.
+
+The left endpoint of stage \(k\) is \(X_k=2^{2^k}\). Let
+\[
+     G(N)=\min\bigl\{\log(N+2),\ \inf_{n\ge N}g(n)\bigr\}.
+\]
+Then \(G\) is nondecreasing, tends to infinity and satisfies
+\(G(N)\le g(N)\). For all sufficiently large \(k\), let \(j(k)\)
+be the largest \(j\le k\) with \(W_j|T_j|\le G(X_{k-2})\).
+The admissible indices persist as \(k\) grows, and each fixed
+index eventually qualifies. Thus \(j(k)\) is nondecreasing,
+tends to infinity, and satisfies
+\[
+                     W_{j(k+2)}|T_{j(k+2)}|\le G(X_k).
+                     \tag{4.1}\label{eq:schedule}
+\]
+At stage \(k\), put copies of \(T_{j(k)}\) at starts in
+\(a_{c,j(k+2)}\bmod W_{j(k+2)}\), where \(c=k\bmod3\).
+For \(k<k'\le k+2\), the colors differ and both templates are
+subsets of \(T_{j(k+2)}\). The later stage prescribes congruences
+for the possibly larger \(T_{j(k'+2)}\), which contains this
+template. Therefore the prime square assigned to any pair of
+offsets divides both stages' periods and its prescribed residues
+hold at both starts. The congruence above excludes a square
+difference regardless of which color comes first in time.
+
+\subsection{Retaining entire copies}
+
+Use the blocks \([X,2X)\) and ordered inner classes \(c_m\bmod Q\)
+from Section~\ref{sec:prefix}. In stage \(k\), abbreviate
+\(T=T_{j(k)}\), \(R=R_{j(k)}\), \(W=W_{j(k+2)}\), and fix one
+integer representative \(a\) of \(a_{c,j(k+2)}\) for the whole
+stage. For the block at index \(m\), put \(H=WQ\) and take
+the first integer \(z\ge X\) in \(a+Wc_m\bmod H\). As before,
+let \(Y=\floor{X/(4H)}\) and choose an extremizer \(B\subset\I{Y}\).
+Given \(u\in\I{Y}\), the candidate copies are
+\[
+                   z+H(u+b)+T,\qquad b\in B.
+\]
+Their outer windows have width \(R<W\le H\), and distinct starts
+are at least \(H\) apart. By \eqref{eq:schedule},
+\(|T|W\le G(X_k)\le\log(X+2)\), and \(Q\ll(\log X)^\tau\).
+Consequently \(H\le X/8\) when \(X\) is large. The right endpoint
+of each outer window is less than \(X+2H+2HY\le7X/4\), so the
+whole window lies in the block.
+
+Across the stage all copy starts agree modulo \(W\).
+For different offsets, \(L_{j(k)}\mid W\) excludes a square
+difference. For equal offsets in one block, the difference of
+two points is \(H(b-b')\). In different blocks of the stage, the
+positive difference of equal-offset points divided by the square
+\(W\) is a positive difference between the associated classes
+\(c_m\bmod Q\). These are ordered by time, so
+Lemma~\ref{lem:words} excludes a square.
+
+For conflicts with already placed points, only the set \(E\) from
+stages at most \(k-3\) remains, with \(|E|\ll X^{1/4}\).
+Discard a candidate copy if any of its offsets conflicts with \(E\).
+For fixed \(b\in B\), \(s\in T\), and \(y\in E\), the equation
+\(z+H(u+b)+s-y=r^2\) gives at most one \(u\) per positive
+root \(r\le\sqrt{2X}\). The proportion of copies discarded,
+averaged over \(u\in\I{Y}\), is therefore at most
+\[
+       \frac{|T||E|\sqrt{2X}}{Y}
+           \ll |T|HX^{-1/4}
+           \ll G(X)(\log X)^\tau X^{-1/4}=o(1).
+\]
+Starting sufficiently late, at each step choose \(u\) so that at
+least \(D(Y)/2\) complete copies survive. This gives infinitely
+many retained points. The square-difference checks apply to every
+pair of retained points. A reserved window in a retained template
+is disjoint from all other outer windows in the block and from
+all other blocks, so its empty positions remain empty in the union
+\(A_g\).
+
+For word \(i\), take \(N\) large enough that the block selected
+by \(2X\le N<4X\) has stage \(k\) with \(j(k)\ge i\).
+Each retained template in that block gives one exact occurrence
+of the word, and these windows are disjoint. The interval
+partition from Section~\ref{sec:prefix} gives
+\(D(N)\le(32H+1)D(Y)\). Since \(X_k\le X\le N\),
+\[
+  H=WQ\ll G(X_k)(\log X)^\tau
+       \le g(N)(\log N)^\tau .
+\]
+These bounds use absolute constants. The choice of a sufficiently
+large \(N\) is the only step depending on \(i\). Translating
+any nonempty finite square-difference-free set so that its least
+element is zero reduces its copies to the anchored case. This
+proves Theorem~\ref{thm:patterns}.
+
+\begin{proposition}\label{prop:limit}
+Let \(N,\ell\ge1\) be integers. Suppose every admissible anchored word of length \(\ell\) occurs
+in at least \(D(N)/F\) exact windows wholly in \([0,N)\), in
+one square-difference-free set, where \(F>0\).
+Then \(D(\ell)\le 1+\log_2 F\).
+\end{proposition}
+\begin{proof}
+Translate an extremizer in \(\I{\ell}\) to have least element
+zero. Its subsets containing zero give \(2^{D(\ell)-1}\)
+admissible anchored words. Each exact window starts at a point of
+the set, and a starting point determines at most one word of this
+length. Thus \(2^{D(\ell)-1}D(N)/F\le D(N)\). Since \(N\ge1\),
+we have \(D(N)>0\), and division gives the result.
+\end{proof}
+
+\section{Optimal period growth for prime-power prefixes}\label{sec:optimal}
+
+In this section an ordered prefix tree assigns admissible
+letter lists to its nodes, and a word is assigned the product of
+the periods on its path. The terminal words are pairwise
+prefix-incomparable. At each node the choice of admissible list
+may depend on the preceding word. Put
+\(\sigma=\log\rho/\log4\) and \(x=\rho^{-1}\). Thus
+\(2x+4x^2=1\) and \(1/4<x<5/16\).
+
+Krachun uses equal-depth base-\(p\) expansions with ordered Paley
+digits and opposite ranks to enforce the direction of square
+differences \cite[Lemmas~3--4]{Krachun}. At \(p=2\), Naslund uses
+the cyclic order constraint modulo \(8\) and a parity-window
+recursion for interval alphabets \cite[Section~5.1]{Naslund}.
+Here the objects being bounded are ordered lists of residue
+classes with possibly different depths. The bound controls
+the sum of their weights and is attained by \eqref{eq:alphabet}.
+
+\begin{theorem}\label{thm:optimal}
+For an admissible ordered list with periods \(4^{d_i}\),
+\(d_i\ge1\), one has \(\sum_i x^{d_i}\le1\), with
+equality for \eqref{eq:alphabet}. More generally, in any
+ordered prefix tree all of whose periods are prime-power
+squares, the periods \(Q_w\) of the terminal words satisfy
+\(\sum_w Q_w^{-\sigma}\le1\).
+Thus \(J\) terminal words require
+\(\max_w Q_w\ge J^\tau\). The bound in
+Lemma~\ref{lem:words} attains this order of growth.
+\end{theorem}
+
+\begin{proof}
+\emph{The binary bound.}
+Write the weight of a letter of period \(4^d\) as \(x^d\).
+A depth-zero letter has period \(1\), so it can occur only
+alone and its weight is \(1\). For a list of positive depths,
+restrict to any residue \(j\bmod4\) and replace \((a,4^d)\)
+by \(((a-j)/4,4^{d-1})\), preserving the order. If the shorter
+pair's difference were \(r^2\) modulo its common modulus,
+multiplying the congruence by \(4\) would give the square
+\((2r)^2\) modulo the original common modulus.
+The original weight in the residue \(j\bmod4\) is \(x\) times
+the weight of the shorter list.
+
+A depth-one letter covers two classes modulo \(8\) separated by
+\(4\). Each deeper letter covers just one. If \(r\) and \(r+1\bmod8\)
+are both covered, every letter covering \(r+1\) must precede every
+letter covering \(r\). In the opposite order the later residue minus
+the earlier one would be \(1\bmod4\) if one letter has depth one,
+or \(1\bmod8\) otherwise. Every \(1\bmod8\) unit is a square at
+each power of \(2\). Indeed, for \(k\ge3\), replacing an odd root
+\(z\bmod2^k\) by \(z+2^{k-1}\) changes its square by \(2^k\bmod2^{k+1}\),
+so one of the two choices extends the congruence. The forced order
+around the cycle rules out covering all eight classes.
+
+Induct on the maximum depth with three bounds. The total weight
+is at most \(1\). For a positive-depth list with only one parity
+the weight is at most \(2x\). For a positive-depth list with
+one parity entirely before the other it is at most \(8x^2\),
+allowing either parity to be absent. At depth zero, the first
+bound is the period-\(1\) observation, and the two positive-depth
+cases are empty. In the inductive step each residue modulo \(4\)
+contributes at most \(x\). If it covers only one residue modulo
+\(8\), it contains no depth-one letters. Its shorter list
+still has positive depths and only one parity, so in this case
+the contribution is at most \(2x^2\).
+
+A one-parity list uses at most two residues modulo \(4\), giving
+the current bound \(2x\). If one parity is entirely earlier than
+the other, pair each \(r\) of the earlier parity with \(r+1\bmod8\).
+The forced order forbids using both members of any pair. Therefore
+at most four mod-\(8\) classes are covered. A mod-\(4\) class with
+one covered residue contributes at most \(2x^2\), and one with
+two covered residues contributes at most \(x\le4x^2\). Summing
+at most \(2x^2\) per covered residue gives the bound \(8x^2\).
+
+For the total weight, let \(b_2\) and \(b_1\) count the classes
+modulo \(4\) covering two and one residues modulo \(8\), respectively.
+If \(2b_2+b_1\le6\) and \(b_2\le2\), use \(b_1\le4-b_2\) to obtain
+\[
+ b_2x+2b_1x^2
+   \le 8x^2+b_2(x-2x^2)\le2x+4x^2=1.
+\]
+The other possibility with at most six covered residues is
+\(b_2=3,b_1=0\), giving weight at most \(3x<1\).
+If seven residues are covered, they form a path around the
+mod-\(8\) cycle. The adjacent ordering constraints along this path
+give a strict order of all seven classes, with all letters in each
+class preceding all letters in the next class in that order.
+A depth-one letter cannot occur, since it would belong to two
+classes of this strict order. Here \(b_2=3\) and \(b_1=1\).
+For each double class, its two residues modulo \(8\) become the two
+parities after removing the common low digit. The path order
+separates the parities, so the shorter list has weight at most
+\(8x^2\). The total original weight is at most
+\(24x^3+2x^2=11x-5/2<1\). This completes the induction.
+The letters in \eqref{eq:alphabet} have weight \(2x+4x^2=1\).
+
+\emph{Odd prime periods.}
+Let \(t_p\) be the largest length of an ordered sequence of
+distinct residues modulo the odd prime \(p\) whose later-minus-earlier
+differences are nonsquares. In a positive-depth list of periods
+\(p^{2d_i}\), select the first letter from each occupied residue
+modulo \(p\), in order of appearance. The resulting residues
+form such a sequence. Otherwise some pair would have a nonzero
+square difference modulo \(p\). Its root lifts successively
+to modulus \(p^{2\min(d_i,d_j)}\), since \(2r\) is invertible
+modulo \(p\) for a nonzero root \(r\), contrary to admissibility.
+It follows that the list occupies at most \(p t_p\) classes
+modulo \(p^2\). Within each class, removing the two shared low
+digits preserves admissibility, because \(p^2r^2=(pr)^2\).
+With \(y=(p t_p)^{-1}\), each class contributes \(y\) times
+the shorter list's weight. Inducting from depth zero, where a
+period-\(1\) letter occurs only alone, gives \(\sum_i y^{d_i}\le1\).
+
+For \(p\equiv3\bmod4\), the reverse of a sequence counted by \(t_p\)
+is a Paley chain. In this case \(t_p^2+3t_p-1\le3p\) is the
+doubly regular tournament bound of
+\cite[Corollary~4.6]{MomiharaSuda}. To verify the same inequality
+for both odd prime classes, take an extremal sequence of length
+\(t=t_p\) and write \(f(z)=\sum_i\chi(z-a_i)\), where
+\(\chi\) is the quadratic character and \(\chi(0)=0\).
+The squared norm of a single translate is \(p-1\).
+For distinct \(a_i,a_j\), the substitution
+\(w=(z-a_i)/(z-a_j)\) takes \(z\ne a_j\) bijectively to \(w\ne1\).
+The product \(\chi(z-a_i)\chi(z-a_j)\) then equals \(\chi(w)\),
+since \(z-a_j\ne0\). At \(z=a_j\) the product vanishes, so the
+inner product is \(\sum_{w\ne1}\chi(w)=-1\). Thus
+\(\sum_{z\in\mathbb F_p} f(z)^2=pt-t^2\).
+
+At \(a_i\), the \(i-1\) earlier residues contribute \(-1\)
+each and the \(t-i\) later residues contribute \(-\chi(-1)\)
+each. The squared values at the selected points therefore sum
+to \(t(t^2-1)/3\) if \(\chi(-1)=-1\), or to \(t(t-1)^2\)
+if \(\chi(-1)=1\). The latter is at least \(t(t^2-1)/3\)
+for \(t\ge2\), and both expressions vanish when \(t=1\).
+Comparing with \(pt-t^2\) gives \(t^2+3t-1\le3p\).
+For \(z=p^{1/3}>1\),
+\[
+    z^4-3z^3+3z^2-1=(z-1)\bigl(z(z-1)^2+1\bigr)>0 ,
+\]
+so the left side of \(t^2+3t-1\le3p\) would exceed \(3p\)
+at \(t=z^2\) and is increasing for \(t\ge0\). Thus \(t_p<p^{2/3}\).
+Since \(\rho^6=576+256\sqrt5>4^5\), one has \(\sigma>5/6\).
+It follows that \(p t_p<p^{2\sigma}\), so the weight
+\((p^{2d})^{-\sigma}\) is at most \(y^d\) for each letter.
+
+\emph{Terminal words.}
+At a node with a period-\(1\) letter, that letter is alone and has
+weight \(1\). Otherwise all periods at a node have the same prime
+base, since a pair with distinct primes would have greatest common
+divisor \(1\). The prime may change between nodes. The binary and
+odd prime bounds show that the sum of letter weights \(q^{-\sigma}\)
+at each of these nodes is at most \(1\). The root has
+weight \(1\), and a node of period \(P\) has weight \(P^{-\sigma}\).
+Thus the total weight of its children is at most its own.
+For a finite family of terminal words, apply this fact from the
+leaves to the root in the finite tree formed by their prefixes.
+Their weights sum to at most \(1\). The supremum over finite
+families gives the same bound for an infinite family.
+In particular \(J(\max_w Q_w)^{-\sigma}\le1\) for \(J\)
+terminal words. The words in Lemma~\ref{lem:words} give the
+matching order of growth.
+\end{proof}
+
+As a simple comparison, Ruzsa's period-\(65^2\) digit construction
+\cite[Sections~2--3]{RuzsaSquares} gives \(455\) mutually
+compatible digits in both directions. Use his seven choices
+for the low digit modulo \(65\) and all \(65\) possibilities
+for the next digit. Two distinct choices of the low digit
+are separated modulo \(65\). If the low digits agree, the
+difference has valuation one at \(5\) or \(13\).
+Equal-length words give
+periods \(O(J^{\log(65^2)/\log455})\) for \(J\) blocks.
+The ordered list \(0,3,6,2,5,8\bmod9\) gives
+\(O(J^{\log9/\log6})\), since a later-minus-earlier difference
+is \(2\bmod3\) across the two groups and \(3\) or \(6\bmod9\)
+within a group. These two exponents are \(1.364112553\ldots\)
+and \(1.226294385\ldots\), respectively. Section~\ref{sec:prefix}
+would convert either period estimate into a corresponding
+logarithmic loss. Theorem~\ref{thm:optimal} concerns the
+specified period construction. It leaves open the smallest possible
+loss in Theorem~\ref{thm:prefix} without that restriction.
+
+\begin{samepage}
+\section*{AI use declaration}
+
+OpenAI Codex was used to develop the ordered congruence
+construction and counting argument in Section~\ref{sec:digits},
+the translation and deletion argument in Section~\ref{sec:prefix},
+the template and scheduling arguments in Section~\ref{sec:patterns},
+and the prime-power period bound in Section~\ref{sec:optimal}.
+Codex generated the initial English draft, independently rechecked
+the mathematical arguments, and produced the proof rewrite in this
+version. It also assisted with source discovery and the implementation
+and checking of finite Lean lemmas.
+These finite checks include the ordered digit arithmetic,
+word counts, translation estimates, and exact-window counting.
+The infinite existence proofs and the general optimality proof
+are given in the text.\par
+\end{samepage}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

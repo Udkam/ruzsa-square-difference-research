@@ -1,0 +1,71 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Ankeny1952}
+N.~C. Ankeny, \emph{The least quadratic non residue}, Ann. of Math. (2)
+  \textbf{55} (1952), no.~1, 65--72.
+
+\bibitem{BeigelGasarch2008}
+Richard Beigel and William Gasarch, \emph{Square-difference-free sets of size
+  {$\Omega(n^{0.7334\ldots})$}}, Preprint,
+  \href{https://arxiv.org/abs/0804.4892}{arXiv:0804.4892}, 2008.
+
+\bibitem{FanLott2026}
+Shilei Fan and Andrew Lott, \emph{The optimal van der {C}orput property for
+  squares}, Preprint,
+  \href{https://arxiv.org/abs/2610.07765}{arXiv:2610.07765}, 2026.
+
+\bibitem{Furstenberg1977}
+Harry Furstenberg, \emph{Ergodic behavior of diagonal measures and a theorem of
+  {S}zemer{\'e}di on arithmetic progressions}, J. Analyse Math. \textbf{31}
+  (1977), 204--256.
+
+\bibitem{GreenSawhney2025}
+Ben Green and Mehtaab Sawhney, \emph{New bounds for the
+  {F}urstenberg--{S}{\'a}rk{\"o}zy theorem}, Preprint,
+  \href{https://arxiv.org/abs/2411.17448}{arXiv:2411.17448}, 2025.
+
+\bibitem{HeathBrown1995}
+D.~R. Heath-Brown, \emph{A mean value estimate for real character sums}, Acta
+  Arith. \textbf{72} (1995), no.~3, 235--275.
+
+\bibitem{Krachun2026}
+Dmitry Krachun, \emph{Square-difference-free sets beyond the three-quarter
+  barrier}, Preprint,
+  \href{https://arxiv.org/abs/2608.01325}{arXiv:2608.01325}, 2026.
+
+\bibitem{Lewko2015}
+Mark Lewko, \emph{An improved lower bound related to the
+  {F}urstenberg--{S}{\'a}rk{\"o}zy theorem}, Electron. J. Combin. \textbf{22}
+  (2015), no.~1, Paper 1.32, 6 pp.
+
+\bibitem{Naslund2026Upper}
+Eric Naslund, \emph{An explicit power-saving upper bound for
+  square-difference-free sets},
+  \href{https://hexagonmath.org/2611.00293v1}{Hexagon 2611.00293v1}, 2026.
+
+\bibitem{Naslund2026Lower}
+\bysame, \emph{Square-difference-free sets of exponent 0.7580758: ordered
+  intervals, composite digit codes, and a binary recursion},
+  \href{https://hexagonmath.org/2610.00151v1}{Hexagon 2610.00151v1}, 2026.
+
+\bibitem{OpenAI2026}
+{OpenAI}, \emph{A power saving for square-difference-free sets},
+  \href{https://github.com/openai/math/tree/main/preprints/A-power-saving-for-square-difference-free-sets-September-24-2026}{GitHub
+  preprint (24 September 2026)}, 2026.
+
+\bibitem{RuzsaSquares}
+Imre~Z. Ruzsa, \emph{Difference sets without squares}, Period. Math. Hungar.
+  \textbf{15} (1984), no.~3, 205--209.
+
+\bibitem{Sarkozy1978}
+A.~S{\'a}rk{\"o}zy, \emph{On difference sets of sequences of integers. {I}},
+  Acta Math. Acad. Sci. Hungar. \textbf{31} (1978), no.~1--2, 125--149.
+
+\end{thebibliography}

@@ -1,0 +1,296 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Simultaneous local square-difference avoidance: predecessor compression, phase transitions, and moving cutoffs},
+  pdfsubject={Additive combinatorics and analytic number theory},
+  pdfkeywords={square-difference-free sets, Ruzsa growth exponent, p-adic square avoidance, predecessor compression, quadratic large sieve}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\I}[1]{I_{#1}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+
+\title[Simultaneous local square-difference avoidance]{Simultaneous local square-difference avoidance:\\ predecessor compression, phase transitions,\\ and moving cutoffs}
+\IfFileExists{author.tex}{\input{author.tex}}{}
+\subjclass[2020]{11B30, 11B75, 11L40, 05D05}
+\keywords{square-difference-free sets, Ruzsa growth exponent, local square avoidance, predecessor compression, pseudosquares, Gauss sums}
+\date{}
+\raggedbottom
+
+\begin{document}
+
+\begin{abstract}
+Let \(D(N)\) denote the maximum cardinality of a subset of \(\{0,\ldots,N-1\}\) with no nonzero square difference, and for a finite set of primes \(S\) let \(F_S(N)\) denote the maximum cardinality when every positive difference is required to fail the nonzero square test in \(\Qp\) for some \(p\in S\). We prove that \(\lim_{N\to\infty}\log F_S(N)/\log N=\tau_S\) exists for every finite \(S\) and equals the supremum of explicit modular-dyadic layout exponents. A uniform predecessor-compression inequality extends this limit to growing prime lists \(S_N=\{p\le y(N)\}\) with \(y(N)\log(2+y(N))=o(\log N)\), yielding \(\lim_{N\to\infty}\log_N F_{S_N}(N)=\tau_*:=\sup_{S\text{ finite}}\tau_S\). Conversely, in the underlying ultrametric digit-packing model \(H_S(L)\), permutation-lifted residue codes force a sharp phase transition at \(|S_N\cap\{p\equiv 1\bmod 4\}|\sim\theta\log N\), achieving \(\liminf\log_N H_{S_N}(\log N)\ge\min(1,\theta\log 2)\) and \(N\le H_{S_N}(\log N)<2N\) once \(\theta>2/\log 2\). On actual integers, we establish an asymptotic moving-cutoff bridge \((N/H)^{\tau_*}D(H)N^{o(1)}\), an unconditional subpower collapse \(J_{\{p\le Y(N)\}}^-(N)=N^{o(1)}\) for simultaneous local-square cliques when \(\log Y(N)/\log\log N\to\infty\) via Heath-Brown's quadratic large sieve, and a sharp Ankeny-threshold blowup at \(Q\asymp(\log N)^2\) for subset-normalized negative-Gauss certificates.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For \(N\ge1\), write \(\I{N}=\{0,\ldots,N-1\}\) and let \(D(N)\) be the maximum cardinality of a subset \(A\subseteq\I{N}\) such that \(y-x\notin\{1^2,2^2,3^2,\ldots\}\) whenever \(x,y\in A\) and \(x<y\). Following Furstenberg \cite{Furstenberg1977} and S\'ark\"ozy \cite{Sarkozy1978}, Ruzsa \cite{RuzsaSquares} initiated the study of the logarithmic growth rate of \(D(N)\), proving a polynomial lower bound above \(N^{0.733}\) (refined to \(N^{0.7334\ldots}\) in \cite{BeigelGasarch2008,Lewko2015}) and asking whether the limit
+\[
+  \lim_{N\to\infty}\frac{\log D(N)}{\log N}
+\]
+exists. Recent breakthroughs have substantially narrowed the range between the lower and upper growth exponents
+\[
+  a:=\liminf_{N\to\infty}\frac{\log D(N)}{\log N},\qquad
+  b:=\limsup_{N\to\infty}\frac{\log D(N)}{\log N}.
+\]
+On the lower-bound side, Krachun \cite{Krachun2026} crossed Ruzsa's three-quarter barrier using ordered Paley chains at primes \(p\equiv 3\bmod 4\), and Naslund \cite{Naslund2026Lower} introduced an interval-moment recursion pushing \(a\) past \(0.7580758\). On the upper-bound side, building on \cite{GreenSawhney2025,FanLott2026}, a recent preprint \cite{OpenAI2026} established the first fixed power saving \(b<1\) (made numerically explicit in \cite{Naslund2026Upper}). Despite these advances, whether \(a=b\) remains open.
+
+Every known lower bound for \(a\) ultimately rests on simultaneous local obstructions at a finite set of primes. By the Hasse--Minkowski principle for rational squares (here elementary prime factorization), an integer \(d\ge1\) fails to be a nonzero square in \(\Z\) if and only if \(d\notin(\Qp^\times)^2\) for at least one prime \(p\le N\); under the Generalized Riemann Hypothesis (GRH), Ankeny's bound \cite{Ankeny1952} restricts the required witness primes to \(p\le c(\log N)^2\). It is therefore natural to isolate the local avoidance problem for an arbitrary finite set of primes \(S\): define \(F_S(N)\) to be the maximum cardinality of \(A\subseteq\I{N}\) such that for all \(x<y\) in \(A\), there exists \(p\in S\) with \(y-x\notin(\Qp^\times)^2\). Plainly \(F_\varnothing(N)=1\) and \(F_S(N)\le D(N)=F_{\{p\le N\}}(N)\).
+
+Our first theorem resolves the existence of the growth exponent for every fixed finite set of primes \(S\) and identifies it with an explicit variational quantity.
+
+\begin{theorem}[Existence and layout formula for fixed prime sets]\label{thm:fixed-S}
+For every finite set of primes \(S\), the limit
+\[
+  \lim_{N\to\infty}\frac{\log F_S(N)}{\log N}=\tau_S
+\]
+exists, where \(\tau_S\in[0,1]\) is the supremum (including \(0\)) of \(\log K/\log(BQ)\) over all choices of \(Q=\prod_{p\in S}p^{2h_p}\), \(B=2^j\) (\(h_p,j\in\Z_{\ge0}\), \(BQ>1\)), and \(K\ge1\) pairs \((r_i,l_i)\in(\Z/Q\Z)\times\I{B}\) satisfying, for all \(i\ne k\),
+\begin{equation}\label{eq:layout-rule}
+  r_k-r_i\text{ is a square modulo }Q \quad\Longrightarrow\quad l_k<l_i
+\end{equation}
+(with \(0\bmod Q\) counted as a square). In particular, \(\tau_{\{5\}}=\log_{25}10\) and \(\tau_{\{3\}}=\log_{18}6\).
+\end{theorem}
+
+Set \(\tau_*:=\sup_{S\text{ finite}}\tau_S\le a\). Exchanging the supremum over finite \(S\) with \(\limsup_{N\to\infty}\) would immediately yield \(a=b=\tau_*\). Our second theorem establishes a uniform non-asymptotic upper bound for \(F_S(N)\)—and more generally for the abstract prefix-packing capacity \(H_S(L)\) defined in Section~\ref{sec:compression}—via predecessor comparisons, without Fourier analysis or induction on \(|S|\).
+
+\begin{theorem}[Uniform predecessor compression and growing prime lists]\label{thm:compression}
+Let \(S\) be any finite set of primes, \(P=\prod_{p\in S}p\), \(d=1+|S|\), and \(L\ge0\). Set
+\[
+  E(L):=\log(2d)\bigl(\log(2P)+d\log(2+d+L)\bigr).
+\]
+There is an absolute constant \(C>0\) such that for every \(N\ge2\) with \(L=\log N\),
+\begin{equation}\label{eq:compression-bound}
+  \log F_S(N)\le\log H_S(\log N)\le \tau_S\log N+C\,E(\log N)\log\bigl(2+\tfrac{\log N}{E(\log N)}\bigr).
+\end{equation}
+Consequently, whenever \(y(N)\to\infty\) satisfies \(y(N)\log(2+y(N))=o(\log N)\) and \(S_N=\{p\le y(N)\}\),
+\[
+  \lim_{N\to\infty}\frac{\log F_{S_N}(N)}{\log N}
+  =\lim_{N\to\infty}\frac{\log H_{S_N}(\log N)}{\log N}=\tau_*.
+\]
+\end{theorem}
+
+A central question raised by Theorem~\ref{thm:compression} is whether preliminary thinning, adaptive predecessor recomputation, or a refined ultrametric coding argument can push \(\log_N H_{S_N}(\log N)\le\tau_*+o(1)\) beyond \(y(N)\asymp(\log N)/\log\log N\), ideally up to Ankeny's GRH scale \(y(N)=2(\log N)^2\). Our third theorem answers this negatively in the sharpest possible sense, exhibiting an exact phase transition in \(H_S(\log N)\) via nonlinear residue permutations lifted to \(\Zp\).
+
+\begin{theorem}[Phase transition of abstract local packings]\label{thm:phase-transition}
+Let \(\theta>0\), and let \(S_N\) be a finite set of primes containing \(m_N\ge(\theta-o(1))\log N\) primes \(p\equiv 1\bmod 4\) (which holds in particular for \(S_N=\{p\le 2\theta(\log N)\log\log N\}\)). Then:
+\begin{enumerate}
+  \item \(\displaystyle\liminf_{N\to\infty}\frac{\log H_{S_N}(\log N)}{\log N}\ge\min(1,\,\theta\log 2)\), exceeding \(\tau_*\) whenever \(\theta>\tau_*/\log 2\) and reaching \(1\) for all \(\theta\ge 1/\log 2\).
+  \item If \(m_N\ge\ceil{(2/\log 2)\log N}+\floor{\log N/\log\log N}+2\) (in particular for \(S_N=\{p\le(\log N)^B\}\) with any \(B>1\) and large \(N\)), then \(N\le H_{S_N}(\log N)<2N\) (with exact strict-budget equality \(H_{S_N}^<(\log N)=N\) whenever \(N\) is a power of \(2\)), realized by embedding all \(N\) integers of \(\I{N}\) with symmetric unit-digit rejections at primes \(p\equiv 1\bmod 4\) and uniform cylinder occupancy \(\le\ceil{N/V}\) at every prefix volume \(V^{-1}\).
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:phase-transition} shows that any upper bound proving \(F_{\{p\le(\log N)^B\}}(N)\le N^{\tau_*+o(1)}\) for \(B>1\) cannot operate purely on ultrametric time-and-prime valuations; it must exploit the global additive ring relation identifying all reductions \(x\bmod p\) with a single integer \(x\in\I{N}\).
+
+In the final two theorems we investigate what global arithmetic structure gives on \(\I{N}\) itself, both via moving squarefree-kernel cutoffs and quadratic character sieves, and via rational Fourier certificates. For a positive integer \(h\), write \(h=w^2 r(h)\) with \(r(h)\ge1\) squarefree. For a prime set \(S\) and \(1\le H\le N\), let \(B_S(N,H)\) be the maximum size of a square-difference-free set \(A\subseteq\I{N}\) that additionally forbids positive differences \(h=y-x\) with \(r(h)>H\) passing all nonzero square tests in \(\Qp\), \(p\in S\). Let \(J_S^-(N)\) be the maximum size of a square-difference-free subset \(T\subseteq\I{N}\) in which \emph{every} positive difference passes all local square tests in \(\Qp\), \(p\in S\).
+
+\begin{theorem}[Moving-cutoff bridge and subpower clique collapse]\label{thm:cutoff-clique}
+\leavevmode
+\begin{enumerate}
+  \item Let \(S_N\) eventually contain every prime and satisfy the growth condition \(\log\bigl(2\prod_{p\in S_N}p\bigr)\allowbreak\log(2+2|S_N|)=o(\log N)\). Uniformly for \(1\le H\le N\),
+  \[
+    B_{S_N}(N,H)=(N/H)^{\tau_*}D(H)\,N^{o(1)}.
+  \]
+  In particular, for \(H=\floor{N^\gamma}\) (\(0<\gamma\le1\)), the lower and upper exponents of \(B_{S_N}(N,H)\) are \((1-\gamma)\tau_*+\gamma a\) and \((1-\gamma)\tau_*+\gamma b\), so establishing convergence at any single fixed \(\gamma\in(0,1]\) is equivalent to \(a=b\).
+  \item Fix \(B>1\) and \(\varepsilon>0\). Then \(J_{\{p\le(\log N)^B\}}^-(N)\ll_{B,\varepsilon}N^{2/B+\varepsilon}\). Moreover, whenever \(Y(N)\ge2\) satisfies \(\log Y(N)/\log\log N\to\infty\) as \(N\to\infty\), unconditionally in \(\mathrm{ZFC}\),
+  \[
+    J_{\{p\le Y(N)\}}^-(N)=N^{o(1)}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+Finally, on the Fourier-analytic side, extracting locally square-compatible ordered boxes from hypothetical oscillating records produces partitions of \(1-o(1)\) of an optimizer into \(e^{O(H)}\) subsets on each of which a real trigonometric polynomial \(F(n)=\sum_\theta c_\theta e(n\theta)\) (\(e(u)=e^{2\pi i u}\)), coprime to \(\prod_{p\le Y}p\) and concentrated on frequencies with negative Gauss real part \(\Re G_\theta<0\), approximates \(1\) in \(L^2\). Our fifth theorem proves unconditionally in \(\mathrm{ZFC}\) that single-segment restriction estimates cannot rule out such certificates, and identifies Ankeny's scale \(Q\asymp(\log N)^2\) as the exact threshold where subset-normalized prime-band restriction ceases to blow up.
+
+\begin{theorem}[Negative-Gauss sign cells and the Ankeny threshold]\label{thm:sign-cells}
+For a reduced fraction \(\theta=b/q\), write \(G_\theta=q^{-1}\sum_{r\bmod q}e(\theta r^2)\).
+\begin{enumerate}
+  \item Let \(Y=Y(N)\ge2\) and \(H=H(N)\to\infty\) satisfy \(Y\log(2+Y)=o(H)\) and \(H=o(\log N)\). Every nonempty set \(A_0\subseteq\I{N}\) admits a subset \(E\subseteq A_0\) with \(|E|=o(|A_0|)\) and a partition of \(A_0\setminus E\) into at most \(e^H\) cells \(Z_\sigma\), on each of which there is a real trigonometric polynomial \(F_\sigma(y)=\sum_\theta c_{\sigma,\theta}e(y\theta)\) supported exclusively on prime denominators \(p>Y\) with \(G_\theta=-1/\sqrt{p}<0\) (zero weight on \(\Re G_\theta\ge0\) and \(\Im G_\theta\ne0\)) such that \(F_\sigma(y)=1\) identically for all \(y\in Z_\sigma\) and
+  \[
+    \sum_\theta\frac{|c_{\sigma,\theta}|^2}{(-\Re G_\theta)_+}\ll\sqrt{\frac{\log H}{H}}\longrightarrow 0.
+  \]
+  \item Fix \(3/4<s<a\) and \(1\le A<2\). There exist arbitrarily large \(n\) and square-difference-free sets \(Z\subseteq\I{n}\) with \(|Z|=n^{a-o(1)}\) obeying the constant-one square-step progression cap \(|Z\cap R|\le |Z|(l/n)^s\) on every square-step progression \(R\) of \(1\le l\le n\) positions, such that at \(Q=2(\log n)^A\),
+  \[
+    Q^{-1/2}\sup_{\|f\|_2=1}\frac{1}{|Z|}\sum_{y\in Z}
+    \left|\sum_{\substack{Q/2<p\le Q\\p\text{ prime},\ (b,p)=1}}f_{b/p}e(by/p)\right|^2
+    \gg_A \frac{(\log n)^{1-A/2}}{\log\log n}\longrightarrow\infty.
+  \]
+\end{enumerate}
+\end{theorem}
+
+The paper is organized as follows. Section~\ref{sec:fixed-S} proves Theorem~\ref{thm:fixed-S}. Section~\ref{sec:compression} proves Theorem~\ref{thm:compression} and establishes the positive local mass corollary needed for moving cutoffs. Section~\ref{sec:phase} proves Theorem~\ref{thm:phase-transition}. Section~\ref{sec:cutoff} proves Theorem~\ref{thm:cutoff-clique}, and Section~\ref{sec:ankeny} proves Theorem~\ref{thm:sign-cells}. Section~\ref{sec:verification} summarizes the accompanying Lean~4 formalizations, exact integer verifications, and AI use disclosure.
+
+\section{Fixed prime sets: Proof of Theorem~\ref{thm:fixed-S}}\label{sec:fixed-S}
+
+Fix a finite set of primes \(S\). For the lower bound in Theorem~\ref{thm:fixed-S}, let \(Q=\prod_{p\in S}p^{2h_p}\), \(B=2^j\) (\(BQ>1\)), and \((r_1,l_1),\ldots,(r_K,l_K)\) satisfy \eqref{eq:layout-rule}. For \(N\ge BQ\), place an optimal local-avoiding set of size \(F_S(\floor{N/(BQ)})\) along the arithmetic progression of step \(Q\) and residue \(r_i\) inside \([Nl_i/B,N(l_i+1)/B)\). At least \(\floor{N/(BQ)}\) consecutive quotient positions lie in each slot. Within a single slot, multiplying differences by the square \(Q\) preserves local square status in every \(\Qp\). Across distinct slots \(i\ne k\), if the later point minus the earlier point were a nonzero square in every \(\Qp\) (\(p\in S\)), its \(p\)-adic square roots would lie in \(\Zp\) and combine by the Chinese remainder theorem (CRT) to a square modulo \(Q\), forcing \(l_k<l_i\) by \eqref{eq:layout-rule}, contrary to chronological order. Iterating along powers of \(BQ\) and using monotonicity of \(F_S\) gives \(\liminf_{N\to\infty}\log_N F_S(N)\ge\tau_S\).
+
+For the upper bound, work on any nonempty coordinate subproduct of \(\Omega=\{0,1\}^{\N}\times\prod_{p\in S}\Zp\), where time \(\{0,1\}^{\N}\) carries its binary value in \([0,1]\) and each \(\Zp\) is expanded in base \(p^2\) from the units place upwards. Endow the product with the compact product topology. A \emph{box} \(R\) specifies finite prefix lengths in the present coordinates; its volume is \(v(R)=(BQ)^{-1}\) (with missing coordinates contributing \(1\)) and its cost is \(-\log v(R)\). Erasing the specified prefixes inside \(R\) rescales prime differences by squares and preserves strict time order and every \(\Qp\)-square test.
+
+Call an ordered pair \((x,y)\) \emph{forbidden} if time strictly increases (when time is present) and \(y_p-x_p\in(\Qp^\times)^2\) for every present \(p\in S\). Since \(z\in(\Qp^\times)^2\) is decided at odd \(p\) by even valuation and square unit modulo \(p\) (and at \(p=2\) by even valuation and unit \(1\bmod 8\)), the forbidden set \(\mathcal U\) is open. Call a Borel probability \(\mu\) \emph{avoiding} if \((\mu\times\mu)(\mathcal U)=0\).
+
+\begin{lemma}\label{lem:compact-product}
+On any nonempty coordinate subproduct, if an avoiding probability \(\mu\) satisfies \(\mu(R)\le C\,v(R)^t\) for all boxes \(R\), then \(t\le\tau_S\).
+\end{lemma}
+
+\begin{proof}
+Induct on the number of present coordinates, keeping \(\tau_S\) fixed. Let \(T\le1\) be the supremum of exponents \(t\) admitting an avoiding \(\mu\) and finite constant \(C\). Suppose for contradiction that \(T>\tau_S\), and fix \(\tau_S<u<t_0<T\).
+
+By the induction hypothesis, on every nonempty proper subproduct no avoiding probability obeys the constant-one bound \(v^u\). Since the set of probabilities obeying \(\mu'(R)\le v(R)^u\) is weak-\(*\) compact (cylinders are clopen) and openness of \(\mathcal U\) persists on weak-\(*\) neighborhoods, a finite subcover supplies a uniform cost \(L_0\) such that every probability on a nonempty proper subproduct with \(\mu'(R)\le v(R)^u\) has two positive-mass boxes of cost \(\le L_0\) whose ordered Cartesian product is forbidden. For a general constant \(C'\ge1\) and exponent \(t\ge t_0\), maximizing \(\mu'(R)/v(R)^u\) (attained within cost \((\log C')/(t_0-u)\)), conditioning on a maximizing box, and erasing prefixes produces two positive-mass boxes with forbidden ordered product of cost at most
+\begin{equation}\label{eq:subproduct-witness}
+  L_0+\frac{\log C'}{t_0-u}.
+\end{equation}
+
+Now choose an avoiding \(\mu\) on the current product with constant \(C\) and exponent \(t\in(t_0,T)\). Fix \(\epsilon>0\) small. In each shape of cost \(n>0\), call a box \emph{heavy} if \(\mu(R)\ge e^{-(t+\epsilon)n}\). Conditioning \(\mu\) on a heavy box and erasing prefixes gives box bound \(Ce^{\epsilon n}v^t\) on the rescaled product and on every projected proper subproduct. Color each heavy box by: (i) a recorded pair of witness boxes of cost at most \eqref{eq:subproduct-witness} (with \(C'=Ce^{\epsilon n}\)) in each nonempty proper subproduct, and (ii) the two most significant bits of its \(2\)-adic prefix when \(2\) is present and nonempty. Since up to cost \(H\) there are \(O((1+H)^{|S|+1})\) shapes and \(\le e^H\) boxes per shape, the number of colors at cost \(n\) is at most \(C_1 e^{A\epsilon n}\), where \(A\) depends only on \(S,u,t_0\) (independent of \(t,\mu,\epsilon\)).
+
+We claim that heavy boxes of a single color in one shape satisfy \eqref{eq:layout-rule} (putting \(B=1\) if time is absent). Suppose distinct same-color heavy boxes \(i,k\) have \(r_k-r_i\) square modulo \(Q\) and \(l_k\ge l_i\). On every prime coordinate with differing prefixes, the valuation is even (agreeing in the top two \(2\)-adic bits forces valuation \(\le 2h_2-3\) at \(2\)), so any lifts already have difference in \((\Qp^\times)^2\). Differing time prefixes force strict time increase away from dyadic endpoints, which carry \(\mu\)-mass \(0\) since \(t>0\). The coordinates with equal prefixes form a proper subproduct; if nonempty, choosing points in the common recorded witness subboxes (which have positive conditional mass) and restoring prefixes yields a forbidden pair in \(\operatorname{supp}\mu\times\operatorname{supp}\mu\), while if all prefixes differ any support points away from dyadic endpoints suffice. Both cases contradict \((\mu\times\mu)(\mathcal U)=0\).
+
+Hence each color class has at most \(e^{\tau_S n}\) heavy boxes, and the total \(\mu\)-mass of heavy boxes of that shape is at most \(CC_1\exp(-(t-\tau_S-A\epsilon)n)\). Choose \(\epsilon>0\) with \(A\epsilon<t_0-\tau_S\), then \(t\in(t_0,T)\) with \(t+\epsilon>T\). Summing over all shapes of sufficiently large cost \(n\) absorbs less than half the mass; deleting their union leaves a positive-mass avoiding measure obeying \(\mu^*(R)\le C^*v(R)^{t+\epsilon}\), contradicting the definition of \(T\).
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:fixed-S}]
+If \(\limsup_{N\to\infty}\log_N F_S(N)>t>\tau_S\), pass to unbounded left records \(N\) of \(F_S(N)/N^t\). Embedding uniform measure on an optimizer \(A\subseteq\I{N}\) via \(x\mapsto(x/N,(x)_{p\in S})\) (using terminating binary expansions at dyadic rationals) gives avoiding measures whose mass on any fixed box \((Q,B)\) is at most \((\ceil{N/(BQ)}/N)^t\) by square-step division. Any weak-\(*\) limit obeys Lemma~\ref{lem:compact-product} with \(C=1\) and remains avoiding by openness of \(\mathcal U\), a contradiction.
+
+For \(S=\{5\}\), ten residues modulo \(25\) reducing to \(\{0,2\}\bmod 5\) give \(\tau_{\{5\}}\ge\log_{25}10\); conversely, occupied classes modulo \(5\) are independent in the \(5\)-cycle (\(\pm1\bmod 5\) are squares), so at most two classes occur and \(F_{\{5\}}(25^h)\le 10^h\). For \(S=\{3\}\), \(Q=9,B=2\) taking lifts of \(1\bmod 3\) on the left and \(0\bmod 3\) on the right gives \(\tau_{\{3\}}\ge\log_{18}6\); conversely, occupied classes modulo \(3\) lie in at most two disjoint intervals (three would cycle), giving \(F_{\{3\}}(N)\le 3(F_{\{3\}}(\ceil{U_1/9})+F_{\{3\}}(\ceil{U_2/9}))\) with \(U_1+U_2\le N\), which by concavity yields \(\tau_{\{3\}}\le\log_{18}6\).
+\end{proof}
+
+\section{Predecessor compression: Proof of Theorem~\ref{thm:compression}}\label{sec:compression}
+
+Work in the digit space \(\{0,1\}^{\N}\times\prod_{p\in S}\Zp\), now indexing digits on each axis \(i\) from \(0\) in base \(b_i=2\) (time) and \(b_i=p\) (ordinary base-\(p\) digits from the units place on \(\Zp\); time and prime \(2\) are distinct axes). Write \(d=1+|S|\), \(P=\prod_{p\in S}p\), and \(v_i(x,y)\) for the first differing digit index, with \(C(x,y)=\sum_i v_i(x,y)\log b_i\). In a directed comparison \(x\to y\), time rejects if time decreases, and prime \(p\) rejects if \(y_p-x_p\notin(\Qp^\times)^2\). Let \(H_S(L)\) be the maximum cardinality of a finite family \(A\) with \(C(x,y)\le L\) for all distinct \(x,y\in A\) and every directed comparison rejected on some axis. Embedding \(A\subseteq\I{n}\) via \(x\mapsto(x/n,(x)_{p\in S})\) satisfies \(C(x,y)\le\log n\) (since \(2^{v_{\rm time}}|y-x|\le n\) and \(\prod_{p\in S}p^{v_p(y-x)}\mid |y-x|\)), so \(F_S(N)\le H_S(\log N)\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:compression}]
+Notice first that along \(y\to x\to z\), if \(v_i(y,x)\ne v_i(x,z)\) on an axis \(i\) (with \(|v_2(y,x)-v_2(x,z)|\ge 3\) at prime \(2\)), then \(v_i(y,z)=\min(v_i(y,x),v_i(x,z))\) and the rejection status of \(y\to z\) on axis \(i\) is inherited from the edge with smaller valuation (by leading binary bit on time, leading unit modulo odd \(p\), and odd unit modulo \(8\) at \(p=2\)).
+
+Let \(|A|\ge2\) be an avoiding packing of budget \(L>0\). At each \(x\in A\), choose a coordinatewise minimal vector \(T(x)\in\{-1,0,\ldots,\floor{L/\log b_i}\}^d\) such that every incoming comparison \(y\to x\) (\(y\in A\setminus\{x\}\)) is rejected on some axis \(i\) with \(v_i(y,x)\le T_i(x)\). For each index \(i\) with \(T_i(x)\ge0\), pick an incoming witness \(y_i(x)\to x\) unprotected at \(T(x)-\mathbf{e}_i\) minimizing \(C(y_i(x),x)\); minimality forces \(v_i(y_i(x),x)=T_i(x)\).
+
+If some chosen witness has \(C(y_i(x),x)\ge L/2\), scan that single witness alone. Otherwise, order the at most \(d\) witnesses and scan them sequentially, maintaining coordinatewise maxima \(a_j\) initialized at \(-1\) and stopping as soon as \(H:=\sum_j a_j\log b_j\ge L/2\) or all witnesses are exhausted. In every case \(H\le L\), and if \(H<L/2\) then \(a_j\ge T_j(x)\) for all \(j\).
+
+Group \(x\in A\) by: \(T(x)\), the ordered list of scanned indices \(i\), the integer floors \(\floor{C(y_i(x),x)/\log 2}\), and at each strict new coordinate maximum \(v\) reached during the scan, the step index, axis \(j\), position \(v\), and digit of \(x\) at \(v\) (recording digits \(\max(0,v-2)\) through \(v+2\) at \(p=2\)), together with one rounding digit on any prime axis where \(a_p+1\) (or \(a_2+3\) at \(p=2\)) is odd. Under a uniformly random ordering of all chosen witnesses at \(x\), slot \(r\) creates a strict record on a given axis with probability \(\le 1/r\), so the expected encoding length of all strict records is \(O(E(L))\) bits, where \(E(L)=\log(2d)(\log(2P)+d\log(2+d+L))\); early stopping only decreases this cost, and auxiliary fields add \(O(E(L))\) bits. Choosing an ordering per point meeting the expectation bounds the number of classes by \(\exp(C_0 E(L))\).
+
+Within one class, form prefix boxes using length \(a_{\rm time}+1\) on time, the least even length \(\ge a_p+1\) on odd primes, and the least even length \(\ge a_2+3\) at \(p=2\). Their volume \(V^{-1}=(BQ)^{-1}\) has \(Q\) a square and \(H\le\log V\le H+\log(16P^2)\). Suppose distinct \(x,z\) in the same class have \(z_Q-x_Q\) square modulo \(Q\) and \(l_z\ge l_x\); write \(f_j=v_j(x,z)\). No axis with \(f_j\le a_j\) can reject \(x\to z\). By induction along the scan at \(x\), \(f_j\) strictly exceeds every running maximum \(e_j=v_j(y_i(x),x)\) (by \(\ge 3\) at \(p=2\)): equality is ruled out at strict records by the recorded digits of \(x,z\), so \(y_i(x)\to z\) inherits the smaller valuation everywhere, remains unprotected at \(T(x)-\mathbf{e}_i=T(z)-\mathbf{e}_i\), and if \(f_j<e_j\) anywhere then \(C(y_i(x),z)\le C(y_i(x),x)-\log 2\), contradicting equality of \(\floor{C/\log 2}\) at \(x\) and \(z\). Thus \(f_j>a_j\) on all axes (with gap \(\ge3\) at \(2\)), and the rounding digits place \(x,z\) in the very same box! Consequently, distinct occupied boxes obey \eqref{eq:layout-rule} and number at most \(V^{\tau_S}\). If \(H<L/2\) or \(\log V>L\), each box holds at most one point; otherwise erasing even prime prefixes and \(a_{\rm time}+1\) time bits leaves an avoiding packing of budget \(L-\log V\le L/2\) per box:
+\[
+  H_S(L)\le \exp(C_0 E(L))\max\Bigl\{e^{\tau_S L}(16P^2)^{\tau_S},\,
+  \max_{L/2\le\log V\le L} V^{\tau_S}H_S(L-\log V)\Bigr\}.
+\]
+Iterating \(O(\log(2+L/E(L)))\) halving steps down to remaining budget \(\le 4E(L)+4\) (where \(H_S(U)\le 2e^U\)) proves \eqref{eq:compression-bound}. For \(S_N=\{p\le y(N)\}\) with \(y(N)\log(2+y(N))=o(\log N)\), Chebyshev's bound \(\log P=O(y(N))\) gives \(E(\log N)=o(\log N)\), and combining \eqref{eq:compression-bound} with Theorem~\ref{thm:fixed-S} yields \(\lim_N\log_N F_{S_N}(N)=\tau_*\).
+\end{proof}
+
+We record the positive-mass consequence of Theorem~\ref{thm:compression} for probability measures obeying square-step box caps.
+
+\begin{corollary}\label{cor:positive-mass}
+Fix \(\Delta>0\) and \(\tau_S+\Delta\le s\le 1\), and put \(J=\log(2P)\log(2d)\). For \(K_\Delta\ge1\) sufficiently large in terms of \(\Delta\) alone, if \(H=K_\Delta(J+\log(2C_0))\) (\(C_0\ge1\)) and a probability \(\mu\) on \(\{0,1\}^{\N}\times\prod_{p\in S}\Zp\) assigns every square-step box of cost \(m\le H\) mass at most \(C_0 e^{-sm}\), then two independent draws \((x,y)\sim\mu\times\mu\) satisfy \(t(x)<t(y)\), \(y_p-x_p\in(\Qp^\times)^2\) for all \(p\in S\), and \(C(x,y)\le H\) with probability at least \(e^{-2H}\).
+\end{corollary}
+
+\begin{proof}
+Since \(P\ge d!\), we have \(E(H)/H\ll(1+\log K_\Delta)/K_\Delta\), so \eqref{eq:compression-bound} gives \(H_S(H)\le e^{(\tau_S+\Delta/4)H}\) for \(K_\Delta\) large. Any pair with \(C(x,y)>H\) shares a square-step box of cost in \([H-3\log(2P),H]\); summing over at most \((1+H/\log 2)^d\) shapes gives
+\[
+  \mathbb{P}\bigl(C(x,y)>H\bigr)
+  \le (1+H/\log 2)^d C_0 e^{-s(H-3\log(2P))}
+  \le e^{-(s-\Delta/4)H}.
+\]
+In \(m\) independent draws, joining pairs that either have \(C(x,y)>H\) or pass in one of the two time orders leaves maximum independent set size \(\le H_S(H)\), so Tur\'an's theorem gives edge density \(\ge 1/H_S(H)\) as \(m\to\infty\); subtracting \(\mathbb{P}(C(x,y)>H)\) and halving by symmetry gives \(\ge e^{-2H}\).
+\end{proof}
+
+\section{Phase transition via permutation lifts: Proof of Theorem~\ref{thm:phase-transition}}\label{sec:phase}
+
+\begin{lemma}\label{lem:permlift}
+Let \(p\ge2\) be an integer and \(\pi:\I{p}\to\I{p}\) a bijection. Define \(\Phi_{p,\pi}:\Z\to\Z\subset\Zp\) by \(\Phi_{p,\pi}(x)=\pi(x\bmod p)+p\floor{x/p}\). For all \(x,y\in\Z\) and \(k\ge1\):
+\begin{enumerate}
+  \item If \(p\mid y-x\), then \(\Phi_{p,\pi}(y)-\Phi_{p,\pi}(x)=y-x\).
+  \item \(p^k\mid\Phi_{p,\pi}(y)-\Phi_{p,\pi}(x)\) if and only if \(p^k\mid y-x\).
+  \item \(\Phi_{p,\pi}(x)\equiv\Phi_{p,\pi}(y)\pmod{p^k}\) if and only if \(x\equiv y\pmod{p^k}\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+When \(p\mid y-x\), \(x\bmod p=y\bmod p\), so \(\pi(y\bmod p)=\pi(x\bmod p)\) cancels and \(\Phi_{p,\pi}(y)-\Phi_{p,\pi}(x)=p(\floor{y/p}-\floor{x/p})=y-x\), giving (1). For \(k=1\) in (2), if \(p\) divides \(\Phi_{p,\pi}(y)-\Phi_{p,\pi}(x)\), then \(p\) divides \(\pi(y\bmod p)-\pi(x\bmod p)\in(-p,p)\), forcing \(\pi(y\bmod p)=\pi(x\bmod p)\), whence \(y\bmod p=x\bmod p\) by injectivity of \(\pi\). For general \(k\ge1\), either side implies \(p\mid y-x\), under which (1) equates the two differences. Part (3) restates (2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase-transition}]
+For \(N\ge2\) and bijections \((\pi_p)_{p\in S_N}\), embed \(x\in\I{N}\) by \(t(x)=x/N\) (terminating binary at dyadic rationals) and \(z_p(x)=\Phi_{p,\pi_p}(x)\). If \(0\le x<y<N\) agree in their first \(j\) binary time bits, then \(\floor{2^j x/N}=\floor{2^j y/N}\), so \(2^j(y-x)<N\). By Lemma~\ref{lem:permlift}(2), \(v_p(z_p(y)-z_p(x))=v_p(y-x)\) for every \(p\in S_N\), so \(\prod_{p\in S_N}p^{v_p(z_p(y)-z_p(x))}\mid(y-x)\) and hence \(C(x,y)<\log N\) deterministically. Moreover, by Lemma~\ref{lem:permlift}(3) and CRT, fixing \(h_{\rm time}\) binary bits and \(z_p\bmod p^{h_p}\) selects one interval of length \(\le\ceil{N/2^{h_{\rm time}}}\) intersected with a single residue class modulo \(\prod_{p\in S_N}p^{h_p}\), containing at most \(\ceil{N/V}\) points of \(\I{N}\).
+
+Let \(S_0=\{p\in S_N:p\equiv 1\bmod 4\}\), so \(|S_0|=m_N\). Since the \(r\)-th prime congruent to \(1\bmod 4\) exceeds \(r\log r\), for \(N\) sufficiently large every integer \(1\le d<N\) is divisible by at most \(r_N:=\floor{\log N/\log\log N}\) primes in \(S_0\) (otherwise \(d\ge\prod_{i=1}^{r_N+1}p_i^{(1\bmod 4)}>(\log N)^{r_N+1}\ge N\)).
+
+Now sample \(\pi_p\in\mathfrak{S}(\I{p})\) independently and uniformly for \(p\in S_0\), and set \(\pi_p=\mathrm{id}\) on \(S_N\setminus S_0\). For \(0\le x<y<N\) and any \(p\in S_0\) with \(p\nmid(y-x)\), \((\pi_p(x\bmod p),\pi_p(y\bmod p))\) is uniform on distinct pairs in \(\Fp^2\), so \(\pi_p(y\bmod p)-\pi_p(x\bmod p)\) is uniform on \(\Fp^\times\) and is a nonresidue (rejecting both \(x\to y\) and \(y\to x\) at digit \(0\), since \(-1\in(\Fp^\times)^2\)) with probability \(1/2\). By independence, the probability that \((x,y)\) passes at every \(p\in S_0\) is at most \(2^{-(m_N-r_N)_+}\).
+
+Under (2), \(\binom{N}{2}2^{-(m_N-r_N)}<\tfrac12 N^2\cdot\tfrac14 N^{-2}=1/8<1\), so some choice of \((\pi_p)\) rejects every pair on all of \(\I{N}\) at strict pair cost \(C(x,y)<\log N\), giving \(H_{S_N}(\log N)\ge N\). Conversely, in any packing of budget \(L=\log N\), distinct points have \(v_{\rm time}(x,y)\le\floor{\log_2 N}\) and hence pairwise distinct binary time prefixes of length \(\floor{\log_2 N}+1\), giving \(H_{S_N}(\log N)\le 2^{\floor{\log_2 N}+1}<2N\) (and under strict cost \(C(x,y)<\log N\) at \(N=2^r\), \(v_{\rm time}\le r-1\) gives \(H_{S_N}^<(\log N)=N\)).
+
+Under (1), fix \(0<\sigma<\min(1,\theta\log 2)\) and take \(M=\floor{N^\sigma}\) evenly spaced points \(X=\{j\floor{N/M}:0\le j<M\}\subseteq\I{N}\). Expected unrejected pairs in \(X\) number at most \(\binom{M}{2}2^{-(m_N-r_N)_+}\le N^{2\sigma-\theta\log 2+o(1)}=o(M)\); deleting one endpoint per unrejected pair leaves \((1-o(1))M\) points, and letting \(\sigma\uparrow\min(1,\theta\log 2)\) completes the proof.
+\end{proof}
+
+\section{Moving cutoffs and clique collapse: Proof of Theorem~\ref{thm:cutoff-clique}}\label{sec:cutoff}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cutoff-clique}]
+(1) Fix \(u<\tau_*\) and choose a finite prime set \(S_0\) and a layout \((Q,B_0,K)\) on \(S_0\) obeying \eqref{eq:layout-rule} with \(\log K/\log(B_0 Q)>u\). For \(N\) large, \(S_0\subseteq S_N\). Let \(L_0=B_0 Q\) and \(m=\max\{j\ge0:HL_0^j\le N\}\). Iterating the layout \(m\) times inside \(\I{HL_0^m}\subseteq\I{N}\) and placing an ordinary optimizer of size \(D(H)\) in each of the \(K^m\) terminal progressions of step \(Q^m\) and length \(H\) gives cross-row differences rejected on \(S_0\subseteq S_N\) and within-row differences \(Q^m h'\) (\(1\le h'<H\)), which are non-squares with \(r(Q^m h')=r(h')<H\). Hence \(B_{S_N}(N,H)\gg_u(N/H)^u D(H)\), and setting \(H=n\) without the cutoff also gives uniform amplification \(D(H)\gg_u(H/n)^u D(n)\) (\(1\le n\le H\)).
+
+For the upper bound, assume \(\tau_*<1\) (else \(\I{N}\) covering suffices) and fix \(\max(\tau_*,1/2)<s<1\) (note \(\tau_*\ge\tau_{\{5\}}=\log_{25}10>1/2\)). On an optimizer for \(B_{S_N}(N,H)\), choose a positive square-step progression in \(\I{N}\) maximizing \(M/n^s\), where \(n\) is its length in positions and \(M\le D(n)\) its occupancy; then \(B_{S_N}(N,H)\le(N/n)^s M\), and in quotient coordinates the normalized measure obeys mass \(\le(l/n)^s\) on every square-step progression of length \(l\le n\). Both \(r(h)\) and \(\Qp\)-square status are invariant under square division. If \(n>HN^\xi\) along a subsequence for fixed \(\xi>0\), Corollary~\ref{cor:positive-mass} (with cost \(o(\log N)<\log n\) and \(C_0=2\)) yields \(\ge N^{-o(1)}\) ordered pairs passing all \(p\in S_N\). Subtracting gaps \(<nN^{-\xi/4}\) (mass \(O(N^{-s\xi/4})\)) and pairs congruent modulo \(w^2\) for \(w>N^{\xi/4}\) (mass \(\ll\sum_{w>N^{\xi/4}}w^{-2s}\ll_s N^{-(2s-1)\xi/4}\)) leaves a passing pair with \(r(h)\ge nN^{-3\xi/4}>H\), a contradiction. Thus \(n\le HN^{o(1)}\); using \(D(n)\le\ceil{n/H}D(H)\) for \(n\ge H\) and \((N/n)^s D(n)\ll_u(N/H)^s(H/n)^{s-u}D(H)\) for \(n<H\), then sending \(u\uparrow\tau_*,s\downarrow\tau_*\) proves part (1).
+
+(2) Let \(\mathcal{R}_Y(N)=\{c\in[2,N):c\text{ squarefree},\ c\in(\Qp^\times)^2\ \forall p\le Y\}\). Every \(c\in\mathcal{R}_Y(N)\) is odd (indeed \(c\equiv 1\bmod 8\) for \(Y\ge2\)) and satisfies \((c/p)=1\) for all odd primes \(p\le Y\). Given \(Y_0\ge 10\) with \(\log Y_0\le\sqrt{\log N}\) and \(\log N\le\tfrac14 Y_0\), let \(\mathcal{P}=\{p\text{ prime}:Y_0/2<p\le Y_0\}\) (\(|\mathcal{P}|=B_0\ge Y_0/(2\log Y_0)\) for large \(Y_0\)), set \(k=\floor{\log N/\log Y_0}\ge1\), and let \(\mathcal{N}_k\) be all products of \(k\) distinct primes in \(\mathcal{P}\). Every \(n\in\mathcal{N}_k\) is odd, squarefree, and \(\le Y_0^k\le N\), with Jacobi symbol \((c/n)=1\) for all \(c\in\mathcal{R}_{Y_0}(N)\). By Heath-Brown's quadratic character large sieve \cite[Theorem~1]{HeathBrown1995}, for any \(\eta>0\),
+\[
+  |\mathcal{R}_{Y_0}(N)|\,|\mathcal{N}_k|^2
+  \le\sum_{\substack{1\le c\le N\\c\text{ odd squarefree}}}
+     \left|\sum_{n\in\mathcal{N}_k}\left(\frac{c}{n}\right)\right|^2
+  \ll_\eta N^{1+\eta}|\mathcal{N}_k|.
+\]
+Since \(\log|\mathcal{N}_k|=\log\binom{B_0}{k}\ge\bigl(\frac{\log N}{\log Y_0}-1\bigr)\log\bigl(\frac{Y_0}{2\log N}\bigr)\), choosing \(Y_0=(\log N)^B\) yields \(|\mathcal{N}_k|\ge N^{1-1/B-o(1)}\) and hence \(|\mathcal{R}_{(\log N)^B}(N)|\ll_{B,\eta}N^{1/B+2\eta}\). Similarly, when \(\log Y(N)/\log\log N\to\infty\), setting \(Y_0=\min\bigl(Y(N),\exp(\sqrt{\log N})\bigr)\) gives \(|\mathcal{N}_k|\ge N^{1-o(1)}\) and therefore \(|\mathcal{R}_{Y(N)}(N)|=N^{o(1)}\).
+
+Now let \(T\subseteq\I{N}\) be counted by \(J_{\{p\le Y\}}^-(N)\); every gap \(y-x=cw^2\) (\(x<y\) in \(T\)) has \(c\in\mathcal{R}_Y(N)\). Write \(t=|\mathcal{R}_Y(N)|\). If \(m=\floor{|T|/2}\ge 2t\), coloring pairs between the lowest \(m\) points and upper points by their squarefree kernel \(c\in\mathcal{R}_Y(N)\) and averaging produces two lower points \(x<y\) sharing the same kernel \(c\) to at least \(|T|/(4t\cdot t)\) upper points \(z\) for a single \(c\): specifically, each upper point \(z\) creates \(\ge(m^2/t-m)/2\ge m^2/(4t)\) monochromatic lower pairs, so some lower pair \(x<y\) has \(\ge\ceil{|T|/2}/(4t)\) upper points \(z\) monochromatic, hence \(\ge |T|/(8t^2)\) sharing a single \(c\). From \(z-x=cu^2\) and \(z-y=cv^2\) (\(u,v\ge1\)), we get \(y-x=c(u-v)(u+v)\); each divisor \(d=u-v\) of \((y-x)/c\) uniquely determines \(u+v\), hence \(u\) and \(z\). Thus \(|T|\le\max\{4t+1,8t^2\max_{h\le N}\tau(h)\}\), and \(\max_{h\le N}\tau(h)=N^{o(1)}\) yields both claims in (2).
+\end{proof}
+
+\section{Sign-cell certificates and the Ankeny threshold: Proof of Theorem~\ref{thm:sign-cells}}\label{sec:ankeny}
+
+Let \(p\equiv 1\bmod 4\) be prime (\(p\ge5\)), and write \(\chi_p(\cdot)=(\cdot/p)\). For \(1\le b<p\), \(G_{b/p}=\chi_p(b)/\sqrt{p}\), which equals \(-1/\sqrt{p}<0\) precisely when \(\chi_p(b)=-1\). Since \(\chi_p(-1)=1\), the sum
+\[
+  \Phi_p^-(t):=\sum_{\substack{1\le b<p\\\chi_p(b)=-1}}e(bt/p)
+  =\frac12\sum_{b=1}^{p-1}(1-\chi_p(b))e(bt/p)
+\]
+is real-valued and equals \((p-1)/2\) if \(p\mid t\) and \((-1-\chi_p(t)\sqrt{p})/2\) if \(p\nmid t\). Defining \(\psi_{p,a,\sigma}(y)=\frac{2}{\sqrt{p}-1}\Phi_p^-(y-a)\) for \(\sigma=-1\) and \(-\frac{2}{\sqrt{p}+1}\Phi_p^-(y-a)\) for \(\sigma=+1\) gives \(\psi_{p,a,\sigma}(y)=1\) identically whenever \(\chi_p(y-a)=\sigma\), uses only frequencies \(b/p\) with \(G_{b/p}=-1/\sqrt{p}<0\), and has \((-\Re G_\theta)_+\)-weighted norm at most
+\begin{equation}\label{eq:single-prime-budget}
+  \frac{p-1}{2}\sqrt{p}\left(\frac{2}{\sqrt{p}-1}\right)^2
+  =2\sqrt{p}\,\frac{\sqrt{p}+1}{\sqrt{p}-1}\le 6\sqrt{p}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sign-cells}]
+(1) Set \(k=\floor{H/\log 2}\ge2\) (for large \(N\)), \(W=\max(Y,\ceil{k(\log k)^2})\), and let \(p_1<\cdots<p_k\) be the first \(k\) primes congruent to \(1\bmod 4\) above \(W\). Choosing \(a_{p_i}\in\I{p_i}\) to minimize \(|\{y\in A_0:y\equiv a\bmod p_i\}|\le|A_0|/p_i\) removes \(|E|\le |A_0|\sum_{i=1}^k p_i^{-1}\le |A_0|k/W\le |A_0|/(\log k)^2=o(|A_0|)\) points. Partition \(A_0\setminus E\) into the \(\le 2^k\le e^H\) sign cells \(Z_\sigma=\{y\in A_0\setminus E:\chi_{p_i}(y-a_{p_i})=\sigma_i\ (\forall i)\}\). On \(Z_\sigma\), \(F_\sigma(y)=k^{-1}\sum_{i=1}^k\psi_{p_i,a_{p_i},\sigma_i}(y)=1\) identically; since \(Y=o(k)\), the prime number theorem mod \(4\) gives \(p_k\ll W+k\log k\ll k(\log k)^2\), so \eqref{eq:single-prime-budget} bounds the \((-\Re G_\theta)_+\)-weighted norm of \(F_\sigma\) by \(\frac{6}{k^2}\sum_{i=1}^k\sqrt{p_i}\ll(\log k)/\sqrt{k}\asymp\sqrt{(\log H)/H}\to 0\).
+
+(2) Fix \(s<t<a\) and choose unbounded integers \(N\) along a lower-limit sequence where \(D(N)=N^{a+o(1)}\) (and \(D(m)\le m^{a+o(1)}\) as \(m\to\infty\); note \(D(N)\ge N^t\) for all large \(N\)). Put \(L=\log N\) and \(k=\floor{L/(\log L)^2}\). Since \(A\ge1\), \([L^A,2L^A]\) contains \(k\) primes \(p_1,\ldots,p_k\equiv 1\bmod 4\) for large \(N\). Sampling uniform centers \(a_{p_i}\bmod p_i\) on an optimizer \(A_0\subseteq\I{N}\) of size \(D(N)\) retains \(Z_0=\{y\in A_0:\chi_{p_i}(y-a_{p_i})=-1\ (\forall i)\}\) of size \(\ge 3^{-k}D(N)=D(N)N^{-o(1)}\). Maximize \(|Z_0\cap R|/n^s\) over positive square-step progressions \(R\subseteq\I{N}\) of \(1\le n\le N\) positions. Comparison with \(\I{N}\) gives \(|Z_0\cap R|/n^s\ge |Z_0|/N^s\ge N^{a-s-o(1)}\); since \(|Z_0\cap R|\le D(n)\le n^{a+o(1)}+O(1)\), necessarily \(n=N^{1-o(1)}\) and the step \(d^2\le N/n=e^{O(L/\log L)}\) is divisible by at most \(O((L/\log L)/\log L)=o(k)\) of the \(p_i\). Passing to quotient coordinates \(Z\subseteq\I{n}\) gives \(|Z|=n^{a-o(1)}\), constant-one cap \(|Z\cap R'|\le |Z|(l/n)^s\), and \(k'\ge(1-o(1))k\) primes in \([L^A,2L^A]\subseteq(Q/4,Q]\) (\(Q=2(\log n)^A\)) with translated centers obeying \(\chi_p(y-a'_p)=-1\) on \(Z\). Splitting \((Q/4,Q]\) into two dyadic bands and taking \(F\) on the band containing \(\ge k'/2\) primes yields \(|F|\equiv 1\) on \(Z\) while \(\sum|c_{b/p}|^2\ll Q^{-1/2}(Q^{1/2}/k')=1/k'\asymp(\log\log n)/\log n\), proving the lower bound \(\gg_A(\log n)^{1-A/2}/\log\log n\).
+\end{proof}
+
+\section{Formal verification, computational checks, and AI disclosure}\label{sec:verification}
+
+\subsection*{Lean 4 formalization and integer verification}
+{\emergencystretch=1.2em
+Within the accompanying Lean~4 (\texttt{v4.36.0} / Mathlib) repository (\url{https://github.com/Udkam/ruzsa-square-difference-research}), the Lean file \texttt{Permutation\allowbreak Lifted\allowbreak Packings.lean} (in \texttt{MathlibResearch/}) verifies, using only the standard axioms (\texttt{propext}, \texttt{Classical.\allowbreak choice}, and \texttt{Quot.\allowbreak sound}), the arithmetic core of Theorems~\ref{thm:phase-transition} and \ref{thm:cutoff-clique}(2):
+\begin{itemize}
+  \item exact preservation of \(p^k\)-divisibility and \(p^k\)-congruence cylinders under \(\Phi_{p,\pi}\) (\texttt{permLift\_\allowbreak pow\_\allowbreak dvd\_\allowbreak iff} and \texttt{permLift\_\allowbreak modEq\_\allowbreak pow\_\allowbreak iff});
+  \item the shared dyadic time-bin inequality \(2^j(y-x)<N\) (\texttt{two\_\allowbreak pow\_\allowbreak mul\_\allowbreak gap\_\allowbreak lt\_\allowbreak of\_\allowbreak same\_\allowbreak dyadic\_\allowbreak bin});
+  \item two-center common-kernel uniqueness (\texttt{common\_\allowbreak kernel\_\allowbreak unique\_\allowbreak of\_\allowbreak root\_\allowbreak diff}).
+\end{itemize}
+Foundational properties of \(D(N)\) and dyadic growth-exponent criteria are formalized in \texttt{MathlibResearch.\allowbreak Extremal}, \texttt{Growth\allowbreak Exponent}, and \texttt{Power\allowbreak Scale\allowbreak Growth}. A standalone Python script, \texttt{check\_\allowbreak permutation\_\allowbreak lifted\_\allowbreak and\_\allowbreak sign\_\allowbreak cells.py} (in \texttt{work/}), independently checks 229,320 valuation and cylinder equivalences, constructs explicit \(N\)-point avoiding packings at \(N=32,64\) (where \(D(32)=10\), \(D(64)=16\)), tabulates least pseudosquares \(L_p\) through \(p=19\) and exact finite values of \(J_{\{p\le Y\}}^-(N)\), and verifies Theorem~\ref{thm:sign-cells}(1) on the \(14\)-point optimizer of \(D(50)=14\) (attaining \((-\Re G_\theta)_+\)-budget \(0.4357<1\) with zero pointwise error at \(k=128\)).\par}
+
+\subsection*{AI Use Declaration}
+Large language models and agentic coding assistants (OpenAI GPT/Codex and Google DeepMind Antigravity) contributed substantially to mathematical exploration, proof derivation of Theorems~\ref{thm:fixed-S}--\ref{thm:sign-cells}, Lean~4 formalization, finite verification scripts, and manuscript drafting. Cited external theorems—including Heath-Brown's quadratic character large sieve \cite{HeathBrown1995}, Ankeny's conditional nonresidue bound \cite{Ankeny1952}, and prior bounds on \(D(N)\) \cite{RuzsaSquares,Krachun2026,Naslund2026Lower,OpenAI2026}—retain their original attributions. All proofs, citations, and formal verification claims are submitted under the full review and responsibility of the credited human author(s).
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
