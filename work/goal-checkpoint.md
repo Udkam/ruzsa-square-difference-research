@@ -1,5 +1,12 @@
 # Ruzsa 增长指数研究记录
 
+## 2026-12-07 仓库公开发布、交替重标定下界推进至 \(0.75807646554\) 与有界伪平方核消除
+
+原增长指数问题（\(\lim_{N\to\infty}\log D(N)/\log N\) 是否存在）仍未证明或反驳。本轮在完成公开仓库 `https://github.com/Udkam/ruzsa-square-difference-research` 与 13 页正式英文投稿稿（`paper/submission/local-square-avoidance/`）发布后，继续在全尺度下界与局部-全局见证约化两侧推进并完成形式化及整数复核：
+
+- **百万网格交替单调重标定联立 317 叶二进返回词典给出 \(a\ge 0.75807646554\)。** 观察到单调整数时钟重标定在拉伸高导数单元并压缩低导数单元后，非临界路径区间会产生新的首尾松弛；每次时钟更新后立即串联双向精确最长路与整数中点延展可单调回收该松弛。对 \((19,23)\) 双层图（\(13{,}286{,}025\) 个区间）运行 24 轮中点重排与 40 轮 \(2^{20}\) 单元交替重标定，将路径跨度压至 `99880985552219908807721053547992` 并较中点平台额外提升 `+96.5812` 矩单位；同时实验确认 \((5,43)\) 双层图（\(24{,}137{,}569\) 个区间）因临界外转移同时分离双素数坐标而恰处于零松弛乘积不动点。将新弦分箱证书（SHA-256 `1dd111dc...`）、单层重标定 \((5,43)\) 与 317 叶二进首次返回词典联立，向外取整精确有理算术在 \(\alpha=37903823277/50000000000=0.75807646554\) 处给出严格正盈余 \(987/10^{13}\)，较前值 `0.7580764615` 再推进 \(+4.04\times 10^{-9}\)（较公开纪录 `0.7580758319355759` 高出 \(+6.336\times 10^{-7}\)）。[证明草稿](../paper/drafts/interleaved-retiming-and-binary-return-amplification.md) · [纯标准库核验](verify_combined_lower_bound.py) · [双层图求解器](search_nested_longest_paths.cpp)
+- **平滑大筛无条件 \(O_\varepsilon(1)\) 素数见证约化与精确商集平移核消除。** 对任意 \(Y\ge2\) 与 \(X\ge1\)，利用奇平方自由 \(c\in\mathcal{R}_Y(N)\) 满足 \(c\equiv1\bmod8\) 及二次互反律使本原实特征 \(\chi_c(n)=(n/c)\) 在全部 \(Y\)-平滑数上恒取 \(+1\)，代入乘法大筛得非渐近界 \(\sum_{c\in\mathcal{R}_Y(N)}\frac{c}{\varphi(c)}\Psi(X,Y)\le X-1+N^2\)，从而对任意固定 \(\varepsilon>0\) 及充分大 \(N\) 有 \(|\mathcal{R}_{N^\varepsilon}(N)|\le\lceil 2/\rho(2/\varepsilon)\rceil=O_\varepsilon(1)\)，并在 \(\mathrm{ZFC}\) 下严格给出 \(D(N)=F_{\{p\le N^\varepsilon\}\cup T_\varepsilon(N)}(N)\)（\(|T_\varepsilon(N)|\le\lceil 2/\rho(2/\varepsilon)\rceil\)；\(\varepsilon>1/(4\sqrt e)\) 时由 Burgess 界取 \(T_\varepsilon(N)=\varnothing\)）。进一步对任意核 \(c\ge1\) 与 \(A\subseteq I_{cM}\) 证明同时商平移滤子给出无 \(ck^2\) 差子集 \(A'\subseteq A\) 且满足紧界 \((2M-1)|A'|\ge|A|D(M)\)（\(M=1\) 时取等），可逐核迭代消除高尺度伪平方核。商纤维刻画、单核与多核消除紧界及平方自由核素因子奇重数见证均已在 `MathlibResearch.KernelElimination` 中仅凭标准公理完成 Lean 4 形式化。[证明草稿](../paper/drafts/bounded-pseudosquare-witnesses-and-kernel-elimination.md) · [Lean 形式化](../MathlibResearch/KernelElimination.lean) · [整数复算](check_kernel_elimination_and_smooth_sieve.py)
+
 ## 2026-12-07 抽象局部打包相变、准多项式局部团坍缩与符号胞腔证书障碍
 
 原增长指数问题（\(\lim_{N\to\infty}\log D(N)/\log N\) 是否存在）仍未证明或反驳。本轮围绕局部前驱压缩、局部平方团与有序互素频率证书三条核心路径完成了无条件定理证明、ZFC 反例阻断分析、Lean 4 形式化与整数复算：

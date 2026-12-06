@@ -141,3 +141,4 @@ public import MathlibResearch.AffineSquareStepMenu
 public import MathlibResearch.AnchorPairAllocation
 public import MathlibResearch.ModularCompletionPseudoresidue
 public import MathlibResearch.PermutationLiftedPackings
+public import MathlibResearch.KernelElimination
