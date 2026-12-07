@@ -56,10 +56,13 @@ Toolchain and exact Mathlib commit are pinned in [`lean-toolchain`](lean-toolcha
 ```powershell
 lake exe cache get
 lake build MathlibResearch
+lake env lean MathlibResearch/MovingCutoffEquivalence.lean
 lake env lean MathlibResearch/PermutationLiftedPackings.lean
+lake env lean MathlibResearch/KernelElimination.lean
 ```
 
 Key Lean entry points:
+- [`MathlibResearch/MovingCutoffEquivalence.lean`](MathlibResearch/MovingCutoffEquivalence.lean): Exact $5$-adic moving-cutoff recursion $C_5(25N,H)=10C_5(N,H)$, asymptotic local exponent limit $\lim_{N\to\infty}\frac{\log F_{\{5\}}(N)}{\log N}=\frac{\log 10}{\log 25}$, and logical equivalence (`↔`) between Ruzsa's `GrowthExponentExists` conjecture and moving-cutoff convergence (including $H(N)=\lfloor\sqrt{N}\rfloor$).
 - [`MathlibResearch/KernelElimination.lean`](MathlibResearch/KernelElimination.lean): Residue-quotient characterization of $c$-scaled square avoidance, sharp $(2M-1)|A'| \ge |A| D(M)$ simultaneous quotient-shift elimination, iterated multi-kernel elimination, and odd $p$-adic multiplicity witnesses.
 - [`MathlibResearch/PermutationLiftedPackings.lean`](MathlibResearch/PermutationLiftedPackings.lean): Exact preservation of $p^k$-divisibility and $p^k$-congruence cylinders under $\Phi_{p,\pi}$, shared dyadic time-bin inequality $2^j(y-x)<N$, and two-center common-kernel uniqueness.
 - [`MathlibResearch/Extremal.lean`](MathlibResearch/Extremal.lean), [`GrowthExponent.lean`](MathlibResearch/GrowthExponent.lean), [`PowerScaleGrowth.lean`](MathlibResearch/PowerScaleGrowth.lean), [`NearMultiplicativity.lean`](MathlibResearch/NearMultiplicativity.lean): Extremal function $D(N)$, all-scale ranked amplification, and cross-scale convergence criteria.
